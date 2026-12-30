@@ -1,0 +1,4 @@
+# mode width height centerX centerY（画像の左上原点）
+move 215 237 107.5 118.5
+rotate 234 218 117.0 109.0
+scale 212 238 106.0 119.0

@@ -1,0 +1,24 @@
+# === Build output / ビルド生成物 ===
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# === Assemblies for building (game, BepInEx, third party). Not redistributed / ビルド用のアセンブリ（再配布しない） ===
+lib/
+StudioMapEditor/lib/
+
+# === Distribution zips (made by tools/make_release.py) / 配布 zip ===
+release/
+
+# === Map bundles and zipmods (built with Unity and pack_blankstage.py) / マップのバンドルと zipmod ===
+*.zipmod
+*.unity3d
+
+# === Shortcuts (contain absolute paths) / ショートカット ===
+*.lnk
+
+# === OS ===
+Thumbs.db
+desktop.ini

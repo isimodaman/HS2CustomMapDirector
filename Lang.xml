@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HS2-Custom Map Director の画面と Config に出す文字の英訳。DLL に埋め込む（csproj の EmbeddedResource、名前は HS2MapEdit.Lang.xml）。
+  target は日本語の原文（ソースと一字一句同じ）、value がその訳。{0} などは数字や名前が入る場所。
+  無い見出しは日本語のまま出る（ログに [LANG] の警告が1回出る）。
+  この表は scratchpad の make_lang.py で作ったが、以後は直接書き足してよい。
+-->
+<HS2MapEdit>
+
+  <localize language="English">
+    <replace target="プラグインを有効にする" value="Enable plugin" />
+    <replace target="プラグイン機能の有効/無効" value="Turns the plugin on or off" />
+    <replace target="デバッグ情報を出す" value="Show debug info" />
+    <replace target="デバッグ情報の表示。Parse Test ボタンと、素材・マップ候補などの詳細ログが出る" value="Shows debug info: the Parse Test button, and detailed logs of materials, map candidates and so on" />
+    <replace target="UI のホットキー" value="UI hotkey" />
+    <replace target="UI表示切り替えのホットキー" value="Hotkey that shows or hides the panel" />
+    <replace target="UI 表示倍率" value="UI scale" />
+    <replace target="UIパネル全体の拡大縮小。パネルが画面に収まらないときに下げる" value="Scales the whole panel. Lower it when the panel does not fit on the screen" />
+    <replace target="zipmod のフォルダ" value="Zipmod folder" />
+    <replace target="Zipmod(.zipmod)フォルダのパス" value="Path of the zipmod (.zipmod) folder" />
+    <replace target="シーン PNG のフォルダ" value="Scene PNG folder" />
+    <replace target="シーンファイル(.png)フォルダのパス" value="Path of the folder with the scene files (.png)" />
+    <replace target="DHH 連携" value="DHH link" />
+    <replace target="MapKey と同名の .dhs が DHH_Data にあれば DHH へ自動適用する。MapKey は、Importer の設定を読み込んでいればその設定名、読み込んでいなければバニラのマップ名。同名の .dhs が無ければ DHH の既定 (GraphicSetting.dhs) へ戻す。Importer を使わずバニラで遊んでいる間も効く。DHH が無い環境では何も起きない" value="If DHH_Data has a .dhs with the same name as the MapKey, it is applied to DHH automatically. The MapKey is the name of the CMD config if one is loaded, otherwise the vanilla map name. If there is no .dhs with that name, DHH goes back to its default (GraphicSetting.dhs). This also works while you play vanilla maps without CMD. Nothing happens if DHH is not installed" />
+    <replace target="DHH の設定も一緒に保存" value="Save DHH settings too" />
+    <replace target="CMD の設定を保存したとき、今の DHH の設定を同じ名前の .dhs として DHH_Data に保存する。同名の .dhs が既にあれば上書きし、前のものは .dhs.bak に1世代だけ残す。「DHH 連携」がオフのときは何もしない" value='When you save a CMD config, the current DHH settings are saved to DHH_Data as a .dhs with the same name. An existing .dhs with that name is overwritten, and the previous one is kept as .dhs.bak (one generation only). Does nothing while "DHH link" is off' />
+    <replace target="シーン内ライトを再現" value="Recreate scene lights" />
+    <replace target="シーンデータPNGに含まれるスタジオのライトをHシーン内に生成する。バニラの9種 (no=0〜8) のみ対応。MOD由来のライトはHシーン側にランタイムが無いため生成しない" value="Creates the Studio lights stored in the scene PNG inside the H scene. Only the 9 vanilla kinds (no=0-8) are supported. Lights from mods are not created, because the H scene does not have their runtime" />
+    <replace target="シーンの環境光を再現" value="Recreate scene ambient light" />
+    <replace target="シーンデータPNGが記録しているスタジオの環境光 (Sky/Equator/Ground の3色) を RenderSettings へ適用する。配置を初期化するかHシーンを抜けると元に戻す" value="Applies the Studio ambient light stored in the scene PNG (the three colors Sky/Equator/Ground) to RenderSettings. It is restored when you clear the layout or leave the H scene" />
+    <replace target="シーンの色調整を再現" value="Recreate scene color grading" />
+    <replace target="シーンデータPNGが記録している色調整 (彩度/明度/コントラスト) を本編の ColorGrading へ適用し、バニラマップ用のLUTを外す。DHH を有効にしている場合は DHH 側が優先される" value="Applies the color grading stored in the scene PNG (saturation/brightness/contrast) to the game's ColorGrading and removes the LUT for vanilla maps. If DHH is enabled, DHH takes priority" />
+    <replace target="移動の感度 最小" value="Move sensitivity min" />
+    <replace target="くさびの1段目（左端）を押したときの移動量。マウス 1px あたりの距離" value="Movement when you press the 1st step of the wedge (left end). Distance per mouse pixel" />
+    <replace target="移動の感度 最大" value="Move sensitivity max" />
+    <replace target="くさびの5段目（右端）を押したときの移動量。マウス 1px あたりの距離" value="Movement when you press the 5th step of the wedge (right end). Distance per mouse pixel" />
+    <replace target="回転の感度 最小" value="Rotate sensitivity min" />
+    <replace target="くさびの1段目の回転量。マウス 1px あたりの角度（度）" value="Rotation at the 1st step of the wedge. Angle (degrees) per mouse pixel" />
+    <replace target="回転の感度 最大" value="Rotate sensitivity max" />
+    <replace target="くさびの5段目の回転量。マウス 1px あたりの角度（度）" value="Rotation at the 5th step of the wedge. Angle (degrees) per mouse pixel" />
+    <replace target="拡縮の感度 最小" value="Scale sensitivity min" />
+    <replace target="くさびの1段目の拡縮の速さ。マウス 1px あたりの変化率" value="Scaling speed at the 1st step of the wedge. Rate of change per mouse pixel" />
+    <replace target="拡縮の感度 最大" value="Scale sensitivity max" />
+    <replace target="くさびの5段目の拡縮の速さ。マウス 1px あたりの変化率" value="Scaling speed at the 5th step of the wedge. Rate of change per mouse pixel" />
+    <replace target="Blank Stage では冒頭の ADV を飛ばす" value="Skip the opening ADV on Blank Stage" />
+    <replace target="フリーH（ロビー）で Blank Stage を選んだとき、冒頭の ADV を流さずに直接 H へ入る。冒頭の時点ではまだ配置が無く、空の舞台で ADV が流れるため。H の終わりの流れは変わらない" value="When you pick Blank Stage in free H (lobby), go straight into H without the opening ADV. At that point nothing has been placed yet, so the ADV would play on an empty stage. The flow at the end of H does not change" />
+    <replace target="Blank Stage では事後の ADV に配置を持ち越す" value="Keep the layout in the after-H ADV on Blank Stage" />
+    <replace target="Blank Stage で H を終えたとき、CMD で置いたものを事後の ADV の背景にそのまま残す（試作）。ADV のキャラは Blank Stage の決まった位置（原点）に立つので、配置によっては家具にめり込む。切ると今までどおり H の終わりで片付ける" value="When H ends on Blank Stage, keep what CMD placed as the background of the after-H ADV (experimental). The ADV characters stand at a fixed spot on Blank Stage (the origin), so depending on the layout they may sink into furniture. When off, the layout is cleared at the end of H as before" />
+    <replace target="Vanilla: マップ{0} ／ 環境光{1}" value="Vanilla: map {0} / ambient {1}" />
+    <replace target="表示" value="shown" />
+    <replace target="非表示" value="hidden" />
+    <replace target="(不明)" value="(unknown)" />
+    <replace target="(未取得)" value="(not yet read)" />
+    <replace target="コピー" value="Copy" />
+    <replace target="読み込み処理中…" value="Loading…" />
+    <replace target="初期化処理中…" value="Clearing…" />
+    <replace target="解析処理中…" value="Analyzing…" />
+    <replace target="読み込み" value="Load" />
+    <replace target="座標調整 ({0})" value="Transform ({0})" />
+    <replace target="設定" value="Settings" />
+    <replace target="(シーンPNGが見つかりません)" value="(No scene PNG found)" />
+    <replace target="BepInEx の設定で Scene PNG Folder を指定して Refresh してください。" value="Set the scene PNG folder in the BepInEx settings and press Refresh." />
+    <replace target="(未選択)" value="(none selected)" />
+    <replace target="読み込み済み  {0} 件" value="Loaded  {0}" />
+    <replace target="全選択" value="Select all" />
+    <replace target="全解除" value="Deselect all" />
+    <replace target="(未読み込み)" value="(nothing loaded)" />
+    <replace target="{0} 件すべて削除？" value="Delete all {0}?" />
+    <replace target="削除する" value="Delete" />
+    <replace target="やめる" value="Cancel" />
+    <replace target="選択削除 ({0})" value="Delete selected ({0})" />
+    <replace target="全削除" value="Delete all" />
+    <replace target="(失敗)" value="(failed)" />
+    <replace target="(読込中…)" value="(loading…)" />
+    <replace target="(サムネイルをクリックして選択)" value="(Click a thumbnail to select)" />
+    <replace target="(プレビューなし)" value="(no preview)" />
+    <replace target="変換できないノードが {0} 件あるため書き出せない（ログの [MAPCONV] を参照）" value="Cannot export: {0} nodes cannot be converted (see [MAPCONV] in the log)" />
+    <replace target="古い Map Controller のデータ {0} 件を新しい形式に変換できる" value="{0} entries of old Map Controller data can be converted to the new format" />
+    <replace target="変換して書き出す（_cmd）" value="Convert and export (_cmd)" />
+    <replace target="保存済み設定" value="Saved configs" />
+    <replace target="(保存された設定がありません)" value="(No saved configs)" />
+    <replace target="現在の構成: {0} 件" value="Loaded: {0}" />
+    <replace target="＋マップの編集 {0}" value=" + {0} map edits" />
+    <replace target="配置状況を初期化" value="Clear layout" />
+    <replace target="ファイル名" value="File name" />
+    <replace target="保存" value="Save" />
+    <replace target="読込" value="Load" />
+    <replace target="削除" value="Delete" />
+    <replace target="設定フォルダを開く" value="Open config folder" />
+    <replace target="明るさ補正 ― スタジオでの見え方に寄せる。設定ごとに保存" value="Brightness correction — match the look in Studio. Saved per config" />
+    <replace target="明るさ補正 ― CMD補正 OFF の間は ×1（値はそのまま保存される）" value="Brightness correction — ×1 while CMD correction is OFF (the values are still saved)" />
+    <replace target="環境光" value="Ambient" />
+    <replace target="ライト" value="Lights" />
+    <replace target="影" value="Shadow" />
+    <replace target="ADV中は補正オフ: {0}" value="No correction in ADV: {0}" />
+    <replace target="CMD補正: {0}" value="CMD correction: {0}" />
+    <replace target="DHHライト軸線固定: {0}" value="Pin DHH light axis: {0}" />
+    <replace target="水平移動" value="Move" />
+    <replace target="上下・Y回転" value="Lift / Y turn" />
+    <replace target="拡縮" value="Scale" />
+    <replace target="(ファイルが読み込まれていません)" value="(No files loaded)" />
+    <replace target="(対象が選択されていません。右の一覧から選んでください)" value="(Nothing selected. Pick from the list on the right)" />
+    <replace target="(グループを準備中…)" value="(Preparing the group…)" />
+    <replace target="対象を選択（{0} / {1} 件）" value="Select targets ({0} / {1})" />
+    <replace target="対象を選択" value="Select targets" />
+    <replace target="選択削除" value="Delete selected" />
+  </localize>
+
+</HS2MapEdit>

@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    HS2 Studio Map Editor（スタジオ専用）。CMD（HS2_ImporterCore.csproj）と同じソリューションに入る。
+    保存形式の定義は ..\Shared\MapEditFormat.cs をリンクして共有する（CMD 側も同じファイルを読む）。
+    参照はスタジオ（StudioNEOV2_Data）の DLL。本編の Assembly-CSharp とは別物なので混ぜないこと。
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>HS2StudioMapEditor</AssemblyName>
+    <RootNamespace>HS2StudioMapEditor</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 配布する DLL に開発環境の絶対パスを埋め込ませない（CD と同じ） -->
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\MapEditFormat.cs" Link="Shared\MapEditFormat.cs" />
+    <!-- v0.21.0.0: 画面の文字の訳（CMD と共有） -->
+    <Compile Include="..\Shared\UiText.cs" Link="Shared\UiText.cs" />
+    <!-- v0.4.0.0: 静的バッチの実行時差し替えと焼き込み照明の切り替え（CMD と共有） -->
+    <Compile Include="../Shared/StaticUnbatch/*.cs" LinkBase="Shared/StaticUnbatch" />
+  </ItemGroup>
+
+  <!-- v0.5.0.0: 座標操作 UI の絵（tools/make_ui_assets.py が素材から切り出す）。DLL に埋め込む -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/*.png" LogicalName="HS2StudioMapEditor.Assets.%(Filename)%(Extension)" />
+    <!-- v0.21.0.0: 英語の表示の訳。DLL に埋め込む（別ファイルだと配り忘れで黙って日本語になる） -->
+    <EmbeddedResource Include="Lang.xml" LogicalName="HS2MapEdit.Lang.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>lib\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>lib\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="IL"><HintPath>lib\IL.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>lib\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>lib\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>lib\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>lib\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputModule"><HintPath>lib\UnityEngine.InputModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>lib\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>lib\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>lib\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>lib\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HS2API"><HintPath>lib\HS2API.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UniRx"><HintPath>lib\UniRx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Cinemachine"><HintPath>lib\Cinemachine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>lib/UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>lib/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- AssetsTools.NET 3.0（UABEA 同梱、netstandard2.0）。スタジオの Managed に netstandard.dll が無いので、
+         Unity 2018.4.11 の MonoBleedingEdge/lib/mono/unityjit/Facades/netstandard.dll を一緒に配る -->
+    <Reference Include="AssetsTools.NET"><HintPath>lib/AssetsTools.NET.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>lib/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HS2_ExtensibleSaveFormat"><HintPath>lib\HS2_ExtensibleSaveFormat.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

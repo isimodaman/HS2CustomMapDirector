@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HS2-Studio Map Editor の画面と Config に出す文字の英訳。DLL に埋め込む（csproj の EmbeddedResource、名前は HS2MapEdit.Lang.xml）。
+  target は日本語の原文（ソースと一字一句同じ）、value がその訳。{0} などは数字や名前が入る場所。
+  無い見出しは日本語のまま出る（ログに [LANG] の警告が1回出る）。
+  この表は scratchpad の make_lang.py で作ったが、以後は直接書き足してよい。
+-->
+<HS2MapEdit>
+
+  <localize language="English">
+    <replace target="パネルのホットキー" value="Panel hotkey" />
+    <replace target="エディタのパネルを開閉する" value="Toggle the editor panel" />
+    <replace target="パネルの拡大率" value="Panel scale" />
+    <replace target="パネルの位置" value="Panel position" />
+    <replace target="パネルの位置。負の値なら右下" value="Panel position. Negative = bottom right" />
+    <replace target="パネルの大きさ" value="Panel size" />
+    <replace target="パネルの大きさ（右下の角をドラッグして変える）" value="Panel size (resize by dragging the bottom-right corner)" />
+    <replace target="移動の感度 最小" value="Move sensitivity min" />
+    <replace target="移動: パッドの中心・くさびの左端の感度（1px あたり m）" value="Move: sensitivity at the pad center / wedge left (m per pixel)" />
+    <replace target="移動の感度 最大" value="Move sensitivity max" />
+    <replace target="移動: パッドの外側・くさびの右端の感度（1px あたり m）" value="Move: sensitivity at the pad edge / wedge right (m per pixel)" />
+    <replace target="回転の感度 最小" value="Rotate sensitivity min" />
+    <replace target="回転: 中心・左端の感度（1px あたり 度）" value="Rotate: sensitivity at the pad center / wedge left (deg per pixel)" />
+    <replace target="回転の感度 最大" value="Rotate sensitivity max" />
+    <replace target="回転: 外側・右端の感度（1px あたり 度）" value="Rotate: sensitivity at the pad edge / wedge right (deg per pixel)" />
+    <replace target="拡縮の感度 最小" value="Scale sensitivity min" />
+    <replace target="拡縮: 中心・左端の感度（1px あたりの比率）" value="Scale: sensitivity at the pad center / wedge left (ratio per pixel)" />
+    <replace target="拡縮の感度 最大" value="Scale sensitivity max" />
+    <replace target="拡縮: 外側・右端の感度（1px あたりの比率）" value="Scale: sensitivity at the pad edge / wedge right (ratio per pixel)" />
+    <replace target="選択の判定のログ" value="Pick diagnosis log" />
+    <replace target="Ctrl+クリックの判定の中身をログに出す" value="Log what the Ctrl+click picking saw" />
+    <replace target="[フォルダ]" value="[Folder]" />
+    <replace target="[ライト]" value="[Light]" />
+    <replace target="[キャラ]" value="[Chara]" />
+    <replace target="[オプション]" value="[Option]" />
+    <replace target="[静的]" value="[Static]" />
+    <replace target="[ライト消]" value="[Light off]" />
+    <replace target="[studioフォルダ]" value="[studio folder]" />
+    <replace target="マップ" value="Map" />
+    <replace target="アイテムの部品" value="Item part" />
+    <replace target="フォルダ" value="Folder" />
+    <replace target="ライト" value="Light" />
+    <replace target="キャラ" value="Chara" />
+    <replace target="アイテム" value="Item" />
+    <replace target="そこには何も無い" value="Nothing there" />
+    <replace target="マップとスタジオアイテム" value="Map and Studio items" />
+    <replace target="H シーンのマップ" value="H scene map" />
+    <replace target="Blank Stage 上では Studio Map Editor は使えません。" value="Studio Map Editor cannot be used on Blank Stage." />
+    <replace target="カスタムマップシーンの編集はスタジオで行ってください。" value="Edit custom map scenes in Studio." />
+    <replace target="シーン全体の編集: {0} 件" value="Edits in the whole scene: {0}" />
+    <replace target="本編では H シーンの中で、そのマップの中の物を編集できる" value="In the main game you can edit the objects of the map inside an H scene" />
+    <replace target="取り消し" value="Undo" />
+    <replace target="やり直し" value="Redo" />
+    <replace target="マップの焼き込み照明を外す" value="Remove the map's baked lighting" />
+    <replace target="動かした家具の影が元の位置に残るときに。照明はスタジオのライトで付ける" value="Use this when the shadows of moved furniture stay at the old spot. Light the scene with Studio lights" />
+    <replace target="画面で Ctrl+クリック：選ぶ（同じ場所でもう一度で奥へ）／ Ctrl+Alt+クリック：足す・外す" value="On screen, Ctrl+click: select (again on the same spot to go deeper) / Ctrl+Alt+click: add or remove" />
+    <replace target="クリックでアイテムの" value="Clicking an item selects" />
+    <replace target="本体を選ぶ" value="the item itself" />
+    <replace target="中の部品を選ぶ" value="a part inside" />
+    <replace target="◀ 手前" value="◀ Closer" />
+    <replace target="奥 ▶" value="Deeper ▶" />
+    <replace target="手前から {0} 枚目" value="Layer {0} from the front" />
+    <replace target="（これより奥は無い）" value=" (nothing deeper)" />
+    <replace target="検索" value="Search" />
+    <replace target="変更済みだけ" value="Edited only" />
+    <replace target="マップ: {0}（編集 {1} 件）" value="Map: {0} ({1} edits)" />
+    <replace target="スタジオアイテム（最上段 {0} 個）" value="Studio items ({0} at the top level)" />
+    <replace target="アイテムもフォルダも無い" value="No items or folders" />
+    <replace target="新しいフォルダにまとめる" value="Group into a new folder" />
+    <replace target="新しいフォルダ" value="New folder" />
+    <replace target="行はドラッグして別の行の上で離すとその下へ入る（「スタジオアイテム」の行の上なら最上段へ）。キャラはフォルダの下か最上段にだけ入る" value='Drag a row and drop it on another row to put it under that row (on the "Studio items" row, it goes to the top level). Characters can only go under folders or at the top level' />
+    <replace target="キャラの H モーション（補助1 = 身長、補助2 = 胸のサイズ）" value="Character H motion (Aux 1 = height, Aux 2 = breast size)" />
+    <replace target="補助1" value="Aux 1" />
+    <replace target="補助2" value="Aux 2" />
+    <replace target="{0}（{1}）" value="{0} ({1})" />
+    <replace target="女" value="female" />
+    <replace target="男" value="male" />
+    <replace target="H モーションではない" value="Not an H motion" />
+    <replace target="本編の値にする" value="Use the main game values" />
+    <replace target="{0} 人の補助1・補助2 を本編の値にした（Ctrl+Z で戻せる）" value="Set Aux 1 and Aux 2 of {0} characters to the main game values (Ctrl+Z to undo)" />
+    <replace target="男キャラの値は相手の女キャラから取る。女キャラも一緒に選ぶ（? の欄）" value="A male character takes his values from his female partner. Select the female character too (the ? cells)" />
+    <replace target="女2人の体位の補助1 は相手の女キャラの身長。相手も一緒に選ぶ（? の欄）" value="In positions with two women, Aux 1 is the partner's height. Select the partner too (the ? cells)" />
+    <replace target="女2人の体位では、補助1 は相手の身長になる。本人の身長はスタジオでは変えられない。胸は最初に選んだ女キャラの値" value="In positions with two women, Aux 1 becomes the partner's height. A character's own height cannot be changed in Studio. Breasts use the value of the first selected female character" />
+    <replace target="男キャラには最初に選んだ女キャラの値が入る（本編と同じ）。組ごとに選んで押す" value="A male character gets the values of the first selected female character (same as the main game). Select and press for each pair" />
+    <replace target="マップのライト: 無い" value="Map lights: none" />
+    <replace target="マップのライト（{0} 個、消している {1} 個）" value="Map lights ({0}, {1} off)" />
+    <replace target="マップのライト（{0} 個）" value="Map lights ({0})" />
+    <replace target="チェックはライトだけを点け消しする（形は残る）。名前を押すとツリーで選ぶ（向きは回転で変えられる）" value="The check box switches only the light (the object stays). Press a name to select it in the tree (turn it with rotation)" />
+    <replace target="焼き込み専用のライトは、消しても見た目が変わらない（明るさは焼き込み照明に入っている）" value="Baked-only lights change nothing when switched off (their light is in the baked lighting)" />
+    <replace target="平行光源" value="directional" />
+    <replace target="ポイント" value="point" />
+    <replace target="スポット" value="spot" />
+    <replace target="エリア" value="area" />
+    <replace target="影あり" value="shadows" />
+    <replace target="焼き込み専用" value="baked only" />
+    <replace target="（{0}）" value="({0})" />
+    <replace target="・" value=", " />
+    <replace target="消している" value="off" />
+    <replace target="[物ごと非表示]" value="[object hidden]" />
+    <replace target="（見つからない物 {0} 個）" value="({0} not found)" />
+    <replace target="…ほかにもある（先頭 {0} 件まで）" value="…and more (showing the first {0})" />
+    <replace target="該当なし" value="No matches" />
+    <replace target="ツリーの行: クリックで選ぶ／ Ctrl+Alt+クリック：足す・外す／ Ctrl+Shift+クリック：始点と終点で範囲（同じ親の行）" value="Tree rows: click to select / Ctrl+Alt+click: add or remove / Ctrl+Shift+click: start and end of a range (rows with the same parent)" />
+    <replace target="。" value=". " />
+    <replace target="範囲の始点: {0}（同じ親の行を Ctrl+Shift+クリックで終点）" value="Range start: {0} (Ctrl+Shift+click a row with the same parent to end it)" />
+    <replace target="範囲で {0} 個を選んだ" value="Selected {0} in the range" />
+    <replace target="前の始点と親が違うので、ここを新しい始点にした" value="The parent differs from the previous start, so this row is the new start" />
+    <replace target="ツリーでノードを選ぶか、画面で Ctrl+クリックすると、ここで編集できる" value="Select a node in the tree, or Ctrl+click on screen, to edit it here" />
+    <replace target="{0} 個を選択中" value="{0} selected" />
+    <replace target="選択中" value="Selected" />
+    <replace target="表示" value="Show" />
+    <replace target="複製" value="Duplicate" />
+    <replace target="複製解除" value="Remove copy" />
+    <replace target="本当に削除" value="Really delete" />
+    <replace target="削除" value="Delete" />
+    <replace target="選択を解除" value="Deselect" />
+    <replace target="ルート・カメラが入っているので、この削除は取り消せない（取り消しの履歴も消える）。中に入っているものも消える。3 秒以内にもう一度押すと消す" value="This contains a route or a camera, so this deletion cannot be undone (the undo history is cleared too). Everything inside is deleted as well. Press again within 3 seconds to delete" />
+    <replace target="このアイテムはアニメーション付き。動かした値がアニメに上書きされることがある" value="This item is animated. The animation may overwrite the values you change" />
+    <replace target="キャラ・ライトと、拡縮できないアイテムは拡縮しない" value="Characters, lights and items that cannot be scaled are not scaled" />
+    <replace target="キャラは縦軸（Y）の回転だけ（上の輪・Y のくさび・Y の欄）" value="Characters only turn around the vertical axis (Y): the top ring, the Y wedge and the Y field" />
+    <replace target="フォルダの中のキャラは傾かない（位置と縦軸の向きだけが変わる）" value="Characters in the folder do not tilt (only their position and facing change)" />
+    <replace target="フォルダの中のキャラは大きさが変わらない（位置だけ動く）" value="Characters in the folder keep their size (only their position moves)" />
+    <replace target="studioフォルダ: {0}（数値は studioフォルダの原点・軸・拡縮）" value="Studio folder: {0} (the values are the studio folder's origin, axes and scale)" />
+    <replace target="座標原点だけを動かす" value="Move only the origin" />
+    <replace target="座標原点だけを動かすあいだは拡縮しない" value="Nothing is scaled while you move only the origin" />
+    <replace target="studioフォルダの原点だけを動かす・回す。中身は動かさない（Reset で原点を中身の足元の中央に戻す）" value="Moves and turns only the studio folder's origin. The contents stay (Reset puts the origin back at the center under the contents)" />
+    <replace target="フォルダの原点だけを動かす・回す。中身とフォルダ以外は動かさない" value="Moves and turns only the folder's origin. The contents and everything else stay" />
+    <replace target="フォルダは原点とフォルダの軸を基準に、中身ごと動かす・回す・拡縮する" value="Folders move, turn and scale with their contents, around the folder's origin and axes" />
+    <replace target="表示はアイテムのオプションが決める（オプションで切り替える）" value="Visibility is set by the item's options (switch it there)" />
+    <replace target="[静的] のものは、位置・回転・拡縮を変えるとそれだけ静的バッチから外して動かせるようにする" value="A [Static] object is taken out of the static batch when you change its position, rotation or scale, so that it can move" />
+    <replace target="[静的] のものは、準備ができるまで位置・回転・拡縮を変えても見た目が動かない（準備が終わると反映される）" value="A [Static] object does not visibly move until preparation is done, even if you change its position, rotation or scale (the change shows once it is done)" />
+    <replace target="数値は主の選択（最後に選んだもの）の値" value="The values are those of the main selection (the last one selected)" />
+    <replace target="選んだものを元に戻す" value="Reset the selection" />
+    <replace target="このノードを元に戻す" value="Reset this node" />
+    <replace target="マップの編集を全部元に戻す" value="Reset all map edits" />
+    <replace target="このアイテムの部品の編集を全部元に戻す" value="Reset all part edits of this item" />
+    <replace target="{0} 個" value="{0} objects" />
+    <replace target="{0} を移動中。キャラの下には入れられない" value="Moving {0}. It cannot go under a character" />
+    <replace target="{0} を移動中。キャラはフォルダの下か最上段にだけ入れられる" value="Moving {0}. Characters can only go under folders or at the top level" />
+    <replace target="{0} → '{1}' の下へ（離すと入れる）" value="{0} → under '{1}' (release to put it there)" />
+    <replace target="{0} → '{1}' の下へ（離すと入れる。キャラは入れない）" value="{0} → under '{1}' (release to put it there; characters stay)" />
+    <replace target="{0} → 最上段へ（離すと親から外す）" value="{0} → top level (release to take it out of its parent)" />
+    <replace target="{0} を移動中。入れ先の行の上で離す" value="Moving {0}. Release it over the row to put it in" />
+    <replace target="studioフォルダ '{0}' へ" value="into studio folder '{0}'" />
+    <replace target="studioフォルダ '{0}' の、'{1}' の前へ" value="before '{1}' in studio folder '{0}'" />
+    <replace target="studioフォルダ '{0}'" value="Studio folder '{0}'" />
+    <replace target="{0} を移動中。入れ先のstudioフォルダの行か、「マップ」の行（最上段へ）の上で離す" value='Moving {0}. Release it over a studio folder row, or over the "Map" row (to the top level)' />
+    <replace target="{0} は自分の中へは入れられない" value="{0} cannot go inside itself" />
+    <replace target="最上段へ" value="to the top level" />
+    <replace target="{0} を{1}移した" value="Moved {0} {1}" />
+    <replace target="{0} は今と同じ場所" value="{0} is already there" />
+    <replace target="{0} → {1}（離すと移す）" value="{0} → {1} (release to move)" />
+    <replace target="{0} を移動中。studioフォルダの行、studioフォルダの中の行（その前へ）、「マップ」の行（studioフォルダから出す）の上で離す" value='Moving {0}. Release it over a studio folder row, a row inside a studio folder (to go before it), or the "Map" row (to take it out of the studio folder)' />
+    <replace target="{0} を移動中（自分の前には並べられない）" value="Moving {0} (it cannot go before itself)" />
+    <replace target="studioフォルダから出して本来の場所へ" value="out of the studio folder, back where it belongs" />
+    <replace target="{0} 個を{1}戻した（リストの見かけだけ。マップの実際の親子は変えない）" value="Moved {0} objects {1} (only in the list; the map's real parents do not change)" />
+    <replace target="{0} 個を{1}入れた（リストの見かけだけ。マップの実際の親子は変えない）" value="Put {0} objects {1} (only in the list; the map's real parents do not change)" />
+    <replace target="{0} → {1}（離すと入れる）" value="{0} → {1} (release to put it there)" />
+    <replace target="studioフォルダ {0} 個は、別のマップで作ったもの（このマップでは使えない）" value="{0} studio folders were made on another map (they cannot be used on this map)" />
+    <replace target="そのstudioフォルダを捨てる" value="Discard those studio folders" />
+    <replace target="この中にstudioフォルダを作る" value="New studio folder inside" />
+    <replace target="新しいstudioフォルダにまとめる" value="Group into a new studio folder" />
+    <replace target="新しいstudioフォルダ" value="New studio folder" />
+    <replace target="studioフォルダ" value="Studio folder" />
+    <replace target="新しいstudioフォルダを作り、{0} 個を入れた。" value="Made a new studio folder and put {0} objects in it. " />
+    <replace target="新しいstudioフォルダを作った。" value="Made a new studio folder. " />
+    <replace target="名前は下の欄で変えられる" value="You can rename it in the field below" />
+    <replace target="マップの行は、studioフォルダの行の上で離すとその中へ、studioフォルダの中の行の上ならその前へ並ぶ（「マップ」の行の上ならstudioフォルダから出す）。リストの見かけだけで、マップの実際の親子は変えない" value="Drop a map row on a studio folder row to put it inside, or on a row inside a studio folder to place it before that row (on the &quot;Map&quot; row, it comes out of the studio folder). This only changes the list; the map's real parents do not change" />
+    <replace target="名前" value="Name" />
+    <replace target="名前を変える" value="Rename" />
+    <replace target="studioフォルダの名前を '{0}' にした" value="Renamed the studio folder to '{0}'" />
+    <replace target="空のstudioフォルダを消す" value="Delete the empty studio folder" />
+    <replace target="studioフォルダを解く" value="Ungroup the studio folder" />
+    <replace target="空のstudioフォルダ '{0}' を消した" value="Deleted the empty studio folder '{0}'" />
+    <replace target="studioフォルダ '{0}' を解いた（中身はひとつ上へ出した）" value="Ungrouped studio folder '{0}' (its contents moved up one level)" />
+    <replace target="入れられなかった（自分の子の下や、今と同じ親の下には入れられない）" value="Could not move (it cannot go under its own child or under its current parent)" />
+    <replace target="{0} 個を '{1}' の下へ入れた" value="Put {0} objects under '{1}'" />
+    <replace target="{0} 個を最上段へ出した" value="Moved {0} objects to the top level" />
+    <replace target="名前を '{0}' にした" value="Renamed to '{0}'" />
+    <replace target="元の名前" value="Original name" />
+    <replace target="アイテムの名前は SME がシーンに保存する（バニラはアイテムの名前を保存しないため）" value="SME saves item names in the scene (vanilla does not save item names)" />
+    <replace target="キャラの名前は SME がシーンに保存する。変わるのはワークスペースの表示だけで、キャラカードの名前は変わらない" value="SME saves character names in the scene. Only the name in the workspace changes; the character card's name stays" />
+    <replace target="主の選択の下に入れる" value="Put under the main selection" />
+    <replace target="親から外す" value="Take out of parent" />
+    <replace target="新しいフォルダを作り、{0} 個を入れた。" value="Made a new folder and put {0} objects in it. " />
+    <replace target="新しいフォルダを作った。" value="Made a new folder. " />
+    <replace target="{0} 個を削除した（Z で取り消せる）" value="Deleted {0} objects (Z to undo)" />
+    <replace target="{0} 個を削除した（ルート・カメラが入っていたので取り消せない削除にした）" value="Deleted {0} objects (a route or a camera was included, so this cannot be undone)" />
+    <replace target="{0} 個を複製した（元と同じ位置・同じ親の下）" value="Duplicated {0} objects (same position, under the same parent)" />
+    <replace target="複製できなかったもの: " value="Could not duplicate: " />
+    <replace target=" ／ " value=" / " />
+    <replace target=" ほか {0} 件" value=" and {0} more" />
+    <replace target="アイテムはスタジオのコピーで増やす" value="Copy items with Studio's own copy" />
+    <replace target="マップのルートそのものは複製できない" value="The map root itself cannot be duplicated" />
+    <replace target="[静的] のものは、静的バッチの準備が終わるまで複製できない" value="[Static] objects cannot be duplicated until the static batch is prepared" />
+    <replace target="[静的] のものは、このマップでは複製できない（静的バッチから外せない）" value="[Static] objects cannot be duplicated on this map (they cannot be taken out of the static batch)" />
+    <replace target="静的バッチ: 動かせない（{0}）" value="Static batch: cannot move ({0})" />
+    <replace target="静的バッチ: {0}…" value="Static batch: {0}…" />
+    <replace target="静的バッチ: 準備完了（外したもの {0} 個）" value="Static batch: ready ({0} taken out)" />
+    <replace target="静的バッチ: 失敗（{0}）" value="Static batch: failed ({0})" />
+    <replace target="準備中" value="preparing" />
+    <replace target="キャッシュを作っている（初回だけ）" value="building the cache (first time only)" />
+    <replace target="準備完了" value="ready" />
+    <replace target="閉じた" value="closed" />
+    <replace target="Sideloader の表に無い（バニラのマップ？）" value="not in the Sideloader table (a vanilla map?)" />
+    <replace target="Sideloader が見つからない" value="Sideloader not found" />
+    <replace target="zipmod の中で圧縮されたエントリ（未対応）" value="compressed entry inside the zipmod (not supported)" />
+    <replace target="移動" value="Move" />
+    <replace target="回転" value="Rotate" />
+    <replace target="拡縮" value="Scale" />
+    <replace target="拡縮（フォルダの軸）" value="Scale (folder axes)" />
+    <replace target="拡縮（物の軸）" value="Scale (object axes)" />
+    <replace target="絶対座標" value="Absolute values" />
+    <replace target="位置 Reset" value="Reset Pos" />
+    <replace target="回転 Reset" value="Reset Rot" />
+    <replace target="拡縮 Reset" value="Reset Scale" />
+    <replace target="面は2軸を同じ比率で拡縮。非対称に変えるときは右の欄とくさびで" value="Faces scale two axes by the same ratio. To scale them unevenly, use the fields and wedges on the right" />
+    <replace target="（絵が無い）" value="(no image)" />
+  </localize>
+
+</HS2MapEdit>
