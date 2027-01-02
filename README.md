@@ -44,6 +44,15 @@ Studio + HS2 Studio Map Editor   →   Custom Map Director   →   H scene map +
   onto a blank base map here.
   **大きく作り変えるならスタジオで。** スタジオでマップを組み直してシーンとして保存し、
   ここで空のベースマップの上に読み込みます。
+- **Where the characters stand in each H position is made with [Composition Director](https://github.com/isimodaman/HS2CompositionDirector).**
+  A map you bring in has no per-position placement for the characters (in every position they
+  stand at the H point), so all of it is made in Composition Director, together with the camera.
+  CMD places the map, not the characters. Composition Director keeps the placement under the
+  configuration's name.
+  **体位ごとのキャラの立ち位置は、[Composition Director](https://github.com/isimodaman/HS2CompositionDirector) で作ります。** 持ち込んだマップには、
+  体位ごとのキャラの位置の設定がありません（キャラはどの体位でも H ポイントに立ちます）。
+  体位ごとの立ち位置は、カメラと一緒に全部 Composition Director で作ります。CMD が置くのはマップで、
+  キャラは動かしません。Composition Director は、それを設定の名前ごとに覚えます。
 
 The links in the chain are meant to mature together. This plugin alone is only part of it.
 
@@ -79,25 +88,25 @@ One configuration (`<name>.json`, plus `<name>.dhs` for DHH) holds:
 - Map edits made with HS2 Studio Map Editor (only when there are any) / HS2 Studio Map Editor でのマップの編集（ある場合だけ）
 
 The configuration **name** is also what links the other plugins: Composition Director keys its
-camera sets to it, and DHH loads a `.dhs` of the same name.
+per-position character placement and camera sets to it, and DHH loads a `.dhs` of the same name.
 
 設定の**名前**は、ほかのプラグインとの連携の鍵でもあります。Composition Director はこの名前に
-カメラの設定を結び付け、DHH は同じ名前の `.dhs` を読みます。
+体位ごとのキャラの立ち位置とカメラの設定を結び付け、DHH は同じ名前の `.dhs` を読みます。
 
 ---
 
 ## Requirements / 動作環境
 
-|                 |                                                                                                                                                     |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Game / ゲーム   | Honey Select 2, Honey Select 2 Libido DX                                                                                                            |
-| Runs in / 対象  | Main game only (H scenes) / 本編専用（H シーン）                                                                                                    |
-| Platform        | Unity 2018.4.11f1 base                                                                                                                              |
-| BepInEx         | **5.4.23.2 (Mono x64)** — built and tested / ビルド・動作確認                                                                                       |
-| Required / 必須 | BepisPlugins (Sideloader, ExtensibleSaveFormat)                                                                                                     |
-| Bundled / 同梱  | `AssetsTools.NET.dll`, `netstandard.dll`, `System.IO.Compression.dll`, `System.IO.Compression.FileSystem.dll` (see [License](#license--ライセンス)) |
-| Recommended     | [ConfigurationManager](https://github.com/BepInEx/BepInEx.ConfigurationManager)                                                                     |
-| Optional / 任意 | HS2 Studio Map Editor, Composition Director, HS2 Light Config Saver, DHH, HS2_DependencyLoader                                                      |
+|                 |                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Game / ゲーム   | Honey Select 2, Honey Select 2 Libido DX                                                                                                               |
+| Runs in / 対象  | Main game only (H scenes) / 本編専用（H シーン）                                                                                                       |
+| Platform        | Unity 2018.4.11f1 base                                                                                                                                 |
+| BepInEx         | **5.4.23.2 (Mono x64)** — built and tested / ビルド・動作確認                                                                                          |
+| Required / 必須 | BepisPlugins (Sideloader, ExtensibleSaveFormat)                                                                                                        |
+| Bundled / 同梱  | `AssetsTools.NET.dll`, `netstandard.dll`, `System.IO.Compression.dll`, `System.IO.Compression.FileSystem.dll` (see [License](#license--ライセンス))    |
+| Recommended     | [ConfigurationManager](https://github.com/BepInEx/BepInEx.ConfigurationManager)                                                                        |
+| Optional / 任意 | HS2 Studio Map Editor, [Composition Director](https://github.com/isimodaman/HS2CompositionDirector), HS2 Light Config Saver, DHH, HS2_DependencyLoader |
 
 **No hotkey is assigned by default.** The panel opens by itself only on the blank base map
 (`[CMD] Blank Stage`). On any other map you need a hotkey, so ConfigurationManager is
@@ -109,12 +118,14 @@ effectively required.
 The blank base map `[CMD] Blank Stage.zipmod` is included. It is an empty H scene map that keeps
 only what the game needs (screen-effect volumes, reflection probe, H points), so whatever you
 bring in from Studio is all you see. Characters start at its H points, 0.5 above the origin; if
-the floor and their feet do not line up, move the map up or down with `Pos Y`.
+the floor and their feet do not line up, move the map up or down with `Pos Y`. Where the
+characters stand in each position is made with Composition Director.
 
 空のベースマップ `[CMD] Blank Stage.zipmod` を同梱しています。ゲームが必要とするもの
 （画面効果の設定・映り込みのプローブ・H ポイント）だけを残した、中身が空の H シーン用マップです。
 スタジオから持ち込んだものだけが見えます。キャラは原点から高さ 0.5 の H ポイントに立ちます。
 床と足元が合わないときは、座標調整の `Pos Y` でマップを上下させてください。
+体位ごとのキャラの立ち位置は、Composition Director で作ります。
 
 On this map CMD also changes how the ADV scenes before and after H play; see
 [Blank Stage and the ADV](#blank-stage-and-the-adv--blank-stage-と-adv).
@@ -213,6 +224,12 @@ of the screen and grows upward, so the map stays visible while you adjust positi
    座標の変更を取り消し・やり直しできます。
 4. **Save (設定).** Type a name and press `保存`. Use `読込` to restore it later.
    **保存。** 名前を入れて `保存` を押します。あとで `読込` で復元できます。
+5. **Place the characters (Composition Director).** With the configuration loaded, set where the
+   characters stand in each position with Composition Director and save it there. It is kept under
+   the configuration's name, so it comes back whenever you load the configuration.
+   **キャラの立ち位置を詰める（Composition Director）。** 設定を読み込んだ状態で、体位ごとのキャラの
+   立ち位置を Composition Director で決め、そちらで保存します。設定の名前ごとに残るので、
+   その設定を読み込めば戻ってきます。
 
 `配置状況を初期化` in the settings section unloads everything and, if HS2 Studio Map Editor is
 installed, also drops its map edits.
@@ -446,13 +463,13 @@ section of the configuration.
 
 ## Integrations / 連携
 
-| Plugin                     | What happens / 動作                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **HS2 Studio Map Editor**  | Edits made in the main game are saved into the configuration (`mapEdit`). Without the editor, CMD still applies saved edits itself, but you cannot change them / 本編でいじった分を設定（`mapEdit`）に保存。エディタが無くても保存済みの編集は CMD が当てる（変更はできない）                                                                                                                                                                                      |
-| **Composition Director**   | Follows the configuration name and switches its camera sets / 設定名に追従してカメラの設定を切り替える                                                                                                                                                                                                                                                                                                                                                             |
-| **HS2 Light Config Saver** | Follows the configuration name. The H scene light itself is saved by CMD / 設定名に追従。H シーンの光源そのものは CMD が保存する                                                                                                                                                                                                                                                                                                                                   |
-| **DHH**                    | Its setup is saved and restored with each configuration, and follows the map when no configuration is loaded. CMD also fixes the DHH light's direction on request and works around the HDRI button. See [Lighting and look](#lighting-and-look--照明と見た目) / 設定ごとに保存・復元し、設定を読み込んでいないときはマップに追従する。DHH ライトの向きの固定（任意）と HDRI ボタンの回避も CMD が受け持つ。[照明と見た目](#lighting-and-look--照明と見た目) を参照 |
-| **HS2_DependencyLoader**   | Lets hooh-style map mods load their texture bundles / hooh 系のマップ MOD の依存バンドル（テクスチャ等）を読ませる                                                                                                                                                                                                                                                                                                                                                 |
+| Plugin                                                                           | What happens / 動作                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **HS2 Studio Map Editor**                                                        | Edits made in the main game are saved into the configuration (`mapEdit`). Without the editor, CMD still applies saved edits itself, but you cannot change them / 本編でいじった分を設定（`mapEdit`）に保存。エディタが無くても保存済みの編集は CMD が当てる（変更はできない）                                                                                                                                                                                      |
+| **[Composition Director](https://github.com/isimodaman/HS2CompositionDirector)** | Follows the configuration name and switches its per-position character placement and camera sets / 設定名に追従して、体位ごとのキャラの立ち位置とカメラの設定を切り替える                                                                                                                                                                                                                                                                                          |
+| **HS2 Light Config Saver**                                                       | Follows the configuration name. The H scene light itself is saved by CMD / 設定名に追従。H シーンの光源そのものは CMD が保存する                                                                                                                                                                                                                                                                                                                                   |
+| **DHH**                                                                          | Its setup is saved and restored with each configuration, and follows the map when no configuration is loaded. CMD also fixes the DHH light's direction on request and works around the HDRI button. See [Lighting and look](#lighting-and-look--照明と見た目) / 設定ごとに保存・復元し、設定を読み込んでいないときはマップに追従する。DHH ライトの向きの固定（任意）と HDRI ボタンの回避も CMD が受け持つ。[照明と見た目](#lighting-and-look--照明と見た目) を参照 |
+| **HS2_DependencyLoader**                                                         | Lets hooh-style map mods load their texture bundles / hooh 系のマップ MOD の依存バンドル（テクスチャ等）を読ませる                                                                                                                                                                                                                                                                                                                                                 |
 
 ---
 
