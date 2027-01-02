@@ -29,7 +29,7 @@ namespace HS2_ImporterCore
     {
         public const string GUID = "com.isimodaman.hs2.custommapdirector";
         public const string PluginName = "HS2-Custom Map Director";
-        public const string Version = "0.40.0.1";
+        public const string Version = "0.40.0.2";
 
         // ==================== Config ====================
         private static ConfigEntry<bool> EnablePlugin;

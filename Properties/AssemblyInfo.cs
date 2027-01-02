@@ -13,5 +13,5 @@ using System.Runtime.InteropServices;
 
 // **バージョンの正本は HS2_ImporterCore.Version。** こちらは表示用の写し。
 // 更新するときは必ず両方を合わせること。
-[assembly: AssemblyVersion("0.40.0.1")]
-[assembly: AssemblyFileVersion("0.40.0.1")]
+[assembly: AssemblyVersion("0.40.0.2")]
+[assembly: AssemblyFileVersion("0.40.0.2")]

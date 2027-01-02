@@ -6,8 +6,8 @@ you built in **Studio** into the **main game's H scenes**.
 Honey Select 2 / Honey Select 2 Libido DX 向けの BepInEx プラグイン。
 **スタジオ**で組んだマップやシーンを、**本編の H シーン**へ持ち込みます。
 
-> **Version 0.40.0.1 (beta)** — usable, but see [Known limitations](#known-limitations--既知の制限).
-> **v0.40.0.1（β版）** — 実用可能ですが [既知の制限](#known-limitations--既知の制限) を確認してください。
+> **Version 0.40.0.2 (beta)** — usable, but see [Known limitations](#known-limitations--既知の制限).
+> **v0.40.0.2（β版）** — 実用可能ですが [既知の制限](#known-limitations--既知の制限) を確認してください。
 
 ---
 
@@ -17,6 +17,10 @@ Honey Select 2 / Honey Select 2 Libido DX 向けの BepInEx プラグイン。
 chain that connects them again:**
 
 **スタジオと本編は、コンテンツとして離れすぎています。本プラグインは、両者をつなぎ直す鎖の一部です。**
+
+**Custom maps you build in Studio can be enjoyed in main-game play as well.**
+
+**スタジオで作ったカスタムマップを、ゲーム本編のプレイでも楽しむことができるようになります。**
 
 ```
 Studio + HS2 Studio Map Editor   →   Custom Map Director   →   H scene map + Composition Director

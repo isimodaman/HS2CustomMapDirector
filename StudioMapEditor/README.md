@@ -10,8 +10,8 @@ Honey Select 2 / Honey Select 2 Libido DX 向けの BepInEx プラグイン。
 本編の H シーンの両方で使えます。スタジオでは、後から置いたアイテム・フォルダ・ライト・キャラも
 同じ操作で扱えます。
 
-> **Version 0.21.0.0 (beta)** — usable, but see [Known limitations](#known-limitations--既知の制限).
-> **v0.21.0.0（β版）** — 実用可能ですが [既知の制限](#known-limitations--既知の制限) を確認してください。
+> **Version 0.22.3.0 (beta)** — usable, but see [Known limitations](#known-limitations--既知の制限).
+> **v0.22.3.0（β版）** — 実用可能ですが [既知の制限](#known-limitations--既知の制限) を確認してください。
 
 ---
 
@@ -151,12 +151,25 @@ default**; for the main game, assign `1. General / Panel hotkey` in Configuratio
 | Studio / スタジオ | The `Studio Map Editor` button on the left toolbar, or the hotkey / 左ツールバーの `Studio Map Editor` ボタンか、ホットキー |
 | Main game / 本編 | The hotkey, inside an H scene / H シーンの中でホットキー |
 
-Drag the bottom-right corner to resize the panel. While the panel is open in Studio, Studio's own
+Drag the bottom-right corner to resize the panel. The panel stays inside the part of the game screen
+that is actually visible on the monitor (in windowed mode, the part hidden by the title bar or the taskbar
+is left out). If the bottom of the panel ever ends up out of sight, close it (the `×` at the top or the
+hotkey) and open it again: it is fitted to the screen again. While the panel is open in Studio, Studio's own
 three-axis gizmo is hidden for the selected objects (the panel draws its own axes); it comes back
 when the panel closes.
 
-パネルは右下の角をドラッグすると大きさを変えられます。スタジオでパネルを開いている間は、選んだ物の
+パネルは右下の角をドラッグすると大きさを変えられます。パネルは、ゲームの画面のうちモニターに実際に見えている
+範囲に収まります（ウィンドウ表示でタイトルバーやタスクバーに隠れる分は除きます）。万一パネルの下端が見えなくなったら、
+上の `×` かホットキーで閉じて開き直すと、画面に収め直します。スタジオでパネルを開いている間は、選んだ物の
 バニラの3軸のギズモを隠します（パネルが自分の軸を描きます）。パネルを閉じると戻ります。
+
+`● 説明文表示` (`Show help`), left of the close button, shows or hides the gray how-to text in the
+panel; the tree gets the space back. Warnings about the selection (orange), messages, the range
+start and the delete confirmation stay visible. The choice is remembered; it is on by default.
+
+閉じるボタンの左の `● 説明文表示` で、パネルの灰色の操作の説明を出す・隠すを切り替えます。隠すとその分
+ツリーが広くなります。選んだ物への注意（橙色）・操作の知らせ・範囲の始点・削除の確かめは隠しません。
+状態は覚えておきます（既定は出す）。
 
 ### Choosing what to edit / 編集するものを選ぶ
 
@@ -226,10 +239,11 @@ Pick a mode — move, rotate or scale — on the left. Then:
 
 - **Drag pad (center)** — where you press decides both *what* moves and *how fast*. The direction
   picks the axis or plane; the distance from the center picks the sensitivity (near = fine,
-  far = coarse). Movement follows what you see on screen.
+  far = coarse). Movement follows what you see on screen: an arrow moves the object the way the
+  arrow points on screen, and the floor face moves it the way the mouse moves.
   **ドラッグパッド（中央）** — 押した場所で「何を動かすか」と「感度」が同時に決まります。
   向きで軸か面を、中心からの距離で感度を選びます（近いと細かく、遠いと大きく）。
-  動きは画面での見た目に沿います。
+  動きは画面での見た目に沿います。矢印は画面の上でその矢印の向きに、床の面はマウスを動かした向きに動きます。
 - **Wedges (right)** — one row per axis. Press near the thin left end for fine control, near the
   thick right end for large moves. Movement follows the world axes.
   **くさび（右）** — 1行1軸です。細い左端を押すと細かく、太い右端を押すと大きく動きます。
@@ -519,6 +533,10 @@ Use `マップの焼き込み照明を外す` as well.
 | 2. Mouse Sensitivity | `3 Rotate Min` / `4 Rotate Max` | `0.02` / `1.0` | Rotate, degrees per pixel / 回転。1px あたりの度 |
 | 2. Mouse Sensitivity | `5 Scale Min` / `6 Scale Max` | `0.0002` / `0.01` | Scale, ratio per pixel / 拡縮。1px あたりの比率 |
 | 9. Debug | `Pick Diagnosis Log` | `false` | Logs what Ctrl+click picking saw / Ctrl+クリックの判定の中身をログに出す |
+
+`1. General / Show Help` (default `true`) keeps the state of `説明文表示` in the panel. It is not shown in
+ConfigurationManager. / `1. General / Show Help`（既定 `true`）はパネルの `説明文表示` の状態を覚える項目で、
+ConfigurationManager には出しません。
 
 The Key column is the name in the config file, and it stays the same in both languages.
 ConfigurationManager shows each setting under a name in the chosen language instead

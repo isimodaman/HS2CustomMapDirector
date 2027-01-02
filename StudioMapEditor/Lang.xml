@@ -29,6 +29,7 @@
     <replace target="拡縮: 外側・右端の感度（1px あたりの比率）" value="Scale: sensitivity at the pad edge / wedge right (ratio per pixel)" />
     <replace target="選択の判定のログ" value="Pick diagnosis log" />
     <replace target="Ctrl+クリックの判定の中身をログに出す" value="Log what the Ctrl+click picking saw" />
+    <replace target="説明文表示" value="Show help" />
     <replace target="[フォルダ]" value="[Folder]" />
     <replace target="[ライト]" value="[Light]" />
     <replace target="[キャラ]" value="[Chara]" />

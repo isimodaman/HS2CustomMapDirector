@@ -321,8 +321,11 @@ namespace HS2_ImporterCore
         private PadRow padRow;
         private int padLevel;
         private Vector3 padPivot;
-        private Vector2 padAnchorUnity;
-        private POINT padAnchorDesk;
+        private Vector2 padAnchorUnity;   // v0.40.0.2 からはずれの確かめ（CheckPadDrift）にだけ使う
+        private POINT padAnchorDesk;      // 動かす量はこれとの差で測る
+        private bool padDriftLogged;      // v0.40.0.2: ずれのログは1回のドラッグで1回だけ
+        private int padDriftFrames;
+        private Vector2 padDriftLast;
         // 2段目（上下・Y回転）で効かせる向き。0 = まだ決めていない、1 = 横（回転）、2 = 縦（上下）
         private int padLiftTurnAxis;
         private Vector2 padAxisAccum;
@@ -397,6 +400,7 @@ namespace HS2_ImporterCore
             padDragging = true;
             padAnchorUnity = Input.mousePosition;
             GetCursorPos(out padAnchorDesk);
+            padDriftLogged = false; padDriftFrames = 0; padDriftLast = Vector2.zero;
             Cursor.visible = false;
             GUIUtility.keyboardControl = 0;   // 数値欄に残った入力が、動かした値を上書きしないように
         }
@@ -413,12 +417,30 @@ namespace HS2_ImporterCore
         {
             if (!padDragging) return;
             if (!LeftButtonDown || !isInHScene || !showUI || currentMode != UIMode.Transform) { EndPadDrag(); return; }
-            Vector2 d = (Vector2)Input.mousePosition - padAnchorUnity;
+            // v0.40.0.2: 動かす量は Windows のカーソルの位置で測る（戻す先と同じ物差し）。SME v0.22.3.0 と同じ直し
+            //（2027-01-02 作者「マウスボタンを押したままドラッグを止めても、操作が続くことがある」。Unity の Input.mousePosition と
+            // 押した位置の読み方が別で、動かしながら押すとずれが残り、止めても毎フレームその分だけ動き続けた）
+            POINT cur;
+            Vector2 d = GetCursorPos(out cur) ? new Vector2(cur.x - padAnchorDesk.x, padAnchorDesk.y - cur.y) : Vector2.zero;   // デスクトップは y が下向き
             if (d.sqrMagnitude > 0f)
             {
                 ApplyPadDrag(d);
-                SetCursorPos(padAnchorDesk.x, padAnchorDesk.y);   // 次のフレームの Input.mousePosition は押した位置に戻る
+                SetCursorPos(padAnchorDesk.x, padAnchorDesk.y);   // 押した位置へ戻す
+                padDriftFrames = 0;
             }
+            else CheckPadDrift();
+        }
+
+        /// <summary>v0.40.0.2: 原因の確かめ用。止めているのに Unity の位置が押した位置からずれたままなら、ログに1行出す。動きには使わない</summary>
+        private void CheckPadDrift()
+        {
+            if (padDriftLogged) return;
+            Vector2 old = (Vector2)Input.mousePosition - padAnchorUnity;
+            if (old.sqrMagnitude == 0f || old != padDriftLast) { padDriftLast = old; padDriftFrames = 0; return; }
+            if (++padDriftFrames < 3) return;
+            padDriftLogged = true;
+            Logger.LogInfo($"[PAD] マウスを止めているのに、Unity の位置が押した位置から ({old.x:F0}, {old.y:F0}) px ずれている。" +
+                           "v0.40.0.1 まではこの分だけ毎フレーム動き続けた（今は動かさない）");
         }
 
         /// <summary>OnGUI の先頭（窓の外）で呼ぶ。Update が離したのを取りこぼしたときの保険</summary>

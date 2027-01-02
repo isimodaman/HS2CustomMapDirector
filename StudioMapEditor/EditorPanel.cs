@@ -49,12 +49,14 @@ namespace HS2StudioMapEditor
 
         private Rect rect = new Rect(-1, -1, 460, 860);
         private bool positioned;
+        private bool shownLast;   // v0.22.2.0: 前の OnGUI で出していたか（開き直しを見分ける）
         private float scale = 1f;
         private Vector2 treeScroll;
         private float treeHeight = 330f;   // v0.12.0.0: 前の Repaint で測った余り・はみ出しの分だけ伸び縮みさせる
         private Vector2 bodyScroll;
         private bool bodyBar, lastTreeShown;   // v0.13.1.0: 全体のスクロールバーを出すか（自分で決める。下の Repaint の注記）
         private bool resizing;
+        private Rect area;   // v0.22.1.0: モニターに見えている範囲（GUI の座標。scale で割った値）。パネルはこの中に収める
         private Vector2 resizeStartMouse, resizeStartSize;
         private float deleteArmedUntil;   // 取り消せない削除（ルート・カメラ入り）だけ2回押し。v0.19.1.0 から取り消せる削除は1回押し
 
@@ -136,6 +138,15 @@ namespace HS2StudioMapEditor
         private GUIStyle toggleStyle;
         private GUIStyle rowStyle, rowSelStyle, rowPrimaryStyle, rowEditStyle, rowOffStyle, headStyle, warnStyle, alertStyle, fieldStyle, axisStyle;
         private GUIStyle gripStyle, dangerButtonStyle, folderStyle;
+        private GUIStyle helpOnStyle, helpOffStyle;   // v0.22.0.0: 「説明文表示」（ラジオボタン風の文字のボタン）
+
+        /// <summary>
+        /// v0.22.0.0: 説明文（操作の説明）を出すか（2027-01-01 作者）。パネルの上の「説明文表示」で切り替える。
+        /// 隠すのは灰色の操作の説明だけ。選んだ物への注意（橙色）・操作の結果の知らせ・範囲の始点・削除の確かめは隠さない。
+        /// 値は1回の描画の間は変えない（IMGUI は Layout と同じ並びで描かないと崩れる）。押したら次の Layout で切り替える
+        /// </summary>
+        internal static bool HelpShown = true;
+        private bool helpToggled;
         private bool stylesReady;
 
         // ==================== 毎フレーム ====================
@@ -505,7 +516,16 @@ namespace HS2StudioMapEditor
 
         public void OnGUI()
         {
-            if (!Visible) return;
+            if (!Visible) { shownLast = false; return; }
+            // v0.22.2.0: フェイルセーフ（2027-01-02 作者「一旦閉じてから再表示させた時に、画面外までUIパネル領域がはみ出さないように」）。
+            // 開き直したら、見えている範囲をその場で取り直し（窓も探し直す）、保存した大きさと位置から置き直す。
+            // 下端が隠れて角をつまめなくなっても、上の × かホットキーで閉じて開けば戻る
+            if (!shownLast)
+            {
+                shownLast = true;
+                ScreenArea.Refresh();
+                positioned = false;
+            }
             EnsureStyles();
             if (GUIUtility.keyboardControl != 0) textFocusFrame = Time.frameCount;
 
@@ -516,6 +536,8 @@ namespace HS2StudioMapEditor
             Matrix4x4 m = GUI.matrix;
             scale = Mathf.Clamp(Plugin.CfgScale.Value, 0.5f, 3f);
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(scale, scale, 1f));
+            Rect vis = ScreenArea.Visible();
+            area = new Rect(vis.x / scale, vis.y / scale, vis.width / scale, vis.height / scale);
             try
             {
                 // 初期位置。保存値が負なら右下。v0.12.0.0 から大きさは設定で決まるので、最初に置ける
@@ -526,8 +548,8 @@ namespace HS2StudioMapEditor
                     Vector2 saved = Plugin.CfgWindowPosition.Value;
                     if (saved.x < 0 || saved.y < 0)
                     {
-                        rect.x = Mathf.Max((Screen.width - 24f) / scale - rect.width, 0);
-                        rect.y = Mathf.Max((Screen.height - 24f) / scale - rect.height, 0);
+                        rect.x = Mathf.Max(area.xMax - 24f / scale - rect.width, area.xMin);
+                        rect.y = Mathf.Max(area.yMax - 24f / scale - rect.height, area.yMin);
                     }
                     else rect.position = saved;
                     positioned = true;
@@ -543,8 +565,8 @@ namespace HS2StudioMapEditor
                 rect.position = r.position;
                 if (resizing) UpdateResize();
                 ClampSize();
-                rect.x = Mathf.Clamp(rect.x, 0, Mathf.Max(0, Screen.width / scale - rect.width));
-                rect.y = Mathf.Clamp(rect.y, 0, Mathf.Max(0, Screen.height / scale - rect.height));
+                rect.x = Mathf.Clamp(rect.x, area.xMin, Mathf.Max(area.xMin, area.xMax - rect.width));
+                rect.y = Mathf.Clamp(rect.y, area.yMin, Mathf.Max(area.yMin, area.yMax - rect.height));
                 if (Event.current.type == EventType.Repaint && GUIUtility.hotControl == 0 && !resizing
                     && rect.position != Plugin.CfgWindowPosition.Value)
                     Plugin.CfgWindowPosition.Value = rect.position;
@@ -558,12 +580,24 @@ namespace HS2StudioMapEditor
             }
         }
 
-        /// <summary>幅は最小 MinWidth、高さは MaxHeight と画面の高さまで</summary>
+        /// <summary>
+        /// 幅は最小 MinWidth、高さは MaxHeight と、モニターに見えている範囲まで。
+        /// v0.22.1.0: 範囲を Screen（ゲームの描画の大きさ）から、実際に見えている範囲（ScreenArea）に変えた（2027-01-01 作者。
+        /// ウィンドウ表示で下端がタイトルバーの分だけ画面の外へ出て、角をつまめなくなった）。
+        /// 角のドラッグ中は、上と左の端を動かさず、下と右の端が見えている範囲で止まる（前は窓ごと上へ押し上げていた）。
+        /// ドラッグしていないときは保存した大きさから毎回収め直す（見えている範囲が狭まっても、広がれば元の大きさに戻る）
+        /// </summary>
         private void ClampSize()
         {
-            float maxH = Mathf.Min(MaxHeight, Screen.height / scale);
-            rect.width = Mathf.Clamp(rect.width, MinWidth, Mathf.Max(MinWidth, Screen.width / scale));
-            rect.height = Mathf.Clamp(rect.height, Mathf.Min(MinHeight, maxH), maxH);
+            if (!resizing) rect.size = Plugin.CfgWindowSize.Value;
+            float maxW = area.width, maxH = Mathf.Min(MaxHeight, area.height);
+            if (resizing)
+            {
+                maxW = Mathf.Min(maxW, area.xMax - rect.x);
+                maxH = Mathf.Min(maxH, area.yMax - rect.y);
+            }
+            rect.width = Mathf.Clamp(rect.width, MinWidth, Mathf.Max(MinWidth, maxW));
+            rect.height = Mathf.Clamp(rect.height, Mathf.Min(MinHeight, maxH), Mathf.Max(Mathf.Min(MinHeight, maxH), maxH));
         }
 
         /// <summary>
@@ -603,15 +637,26 @@ namespace HS2StudioMapEditor
             // Update を待たずにここでも外す
             selection.RemoveAll(s => s.t == null || !s.target.Alive || EditState.IsRemoved(s.t) || StudioUndo.IsHidden(s.t));
 
+            if (Event.current.type == EventType.Layout && helpToggled)
+            {
+                helpToggled = false;
+                Plugin.CfgShowHelp.Value = !Plugin.CfgShowHelp.Value;
+            }
+            HelpShown = Plugin.CfgShowHelp.Value;
+            bool blank = MapTarget.OnBlankStage();
+
             // 対象
             GUILayout.BeginHorizontal();
             GUILayout.Label(Plugin.InStudio ? L("マップとスタジオアイテム") : L("H シーンのマップ"), headStyle);
             GUILayout.FlexibleSpace();
+            // v0.22.0.0: 閉じるボタンの左に「説明文表示」（2027-01-01 作者。● が出している、○ が隠している）
+            if (!blank && GUILayout.Button((HelpShown ? "● " : "○ ") + L("説明文表示"), HelpShown ? helpOnStyle : helpOffStyle, GUILayout.ExpandWidth(false)))
+                helpToggled = true;
             if (GUILayout.Button("×", GUILayout.Width(24))) Visible = false;
             GUILayout.EndHorizontal();
 
             // v0.9.1.0: Blank Stage では使わせない。知らせだけ出して、ほかは何も描かない
-            if (MapTarget.OnBlankStage())
+            if (blank)
             {
                 GUILayout.Label(L("Blank Stage 上では Studio Map Editor は使えません。") + "\n" +
                                 L("カスタムマップシーンの編集はスタジオで行ってください。"), alertStyle);
@@ -676,7 +721,7 @@ namespace HS2StudioMapEditor
                 GUI.enabled = EditState.CanGameRedo;
                 if (GUILayout.Button(L("やり直し"), GUILayout.ExpandWidth(false))) EditState.GameRedo();
                 GUI.enabled = true;
-                GUILayout.Label("Ctrl+Z / Ctrl+Shift+Z", rowOffStyle);
+                if (HelpShown) GUILayout.Label("Ctrl+Z / Ctrl+Shift+Z", rowOffStyle);
                 GUILayout.EndHorizontal();
             }
 
@@ -686,14 +731,14 @@ namespace HS2StudioMapEditor
                 // v0.6.7.0: 説明を折り返さない長い文にしていたので、パネルがその長さ（約 700px）まで広がっていた
                 bool nl = GUILayout.Toggle(map.info.noLightmap, " " + L("マップの焼き込み照明を外す"), toggleStyle);
                 if (nl != map.info.noLightmap) StudioUndo.SetNoLightmap(map, nl);   // Unbatcher.Update が実際に外す・戻す。v0.18.0.0: 取り消せる
-                if (nl) GUILayout.Label(L("動かした家具の影が元の位置に残るときに。照明はスタジオのライトで付ける"), rowOffStyle);
+                if (nl && HelpShown) GUILayout.Label(L("動かした家具の影が元の位置に残るときに。照明はスタジオのライトで付ける"), rowOffStyle);
                 string st = Unbatcher.StatusText;
                 if (st.Length > 0) GUILayout.Label(st, rowOffStyle);
                 DrawMapLights(map);   // v0.20.0.0
             }
 
             // 画面のクリックで選ぶ
-            GUILayout.Label(L("画面で Ctrl+クリック：選ぶ（同じ場所でもう一度で奥へ）／ Ctrl+Alt+クリック：足す・外す"), rowOffStyle);
+            if (HelpShown) GUILayout.Label(L("画面で Ctrl+クリック：選ぶ（同じ場所でもう一度で奥へ）／ Ctrl+Alt+クリック：足す・外す"), rowOffStyle);
             if (Plugin.InStudio)
             {
                 // v0.11.0.0: 「オンにすると選べる」と読めたので、選ぶものの2択にした（2026-11-03 作者）
@@ -731,6 +776,7 @@ namespace HS2StudioMapEditor
                 // v0.19.0.0: ツリーの選び方の説明（範囲の始点を決めたあとは始点を出す）。行を押したイベントで文が変わっても
                 // 並びが崩れないよう、ツリーを描く前に決めておく（IMGUI は Layout と同じ並びでないと崩れる）
                 string treeHint = RangeHint();
+                bool showTreeHint = HelpShown || RangePending();   // v0.22.0.0: 範囲の始点は説明を隠しても出す
                 treeScroll = GUILayout.BeginScrollView(treeScroll, GUILayout.Height(treeHeight));
                 HandleTreeDrag();
                 if (Event.current.type == EventType.Repaint) { rowHitsBuilding.Clear(); rowOrderBuilding.Clear(); }
@@ -767,7 +813,7 @@ namespace HS2StudioMapEditor
                     rowOrder.Clear(); rowOrder.AddRange(rowOrderBuilding);
                 }
                 GUILayout.EndScrollView();
-                GUILayout.Label(treeHint, rowOffStyle);
+                if (showTreeHint) GUILayout.Label(treeHint, rowOffStyle);
                 bool mapMode = map != null && (vSel > 0 || selection.Any(x => x.target is MapTarget));
                 if (dragging) GUILayout.Label(dropHint, warnStyle);
                 else if (mapMode) DrawMapFolders(map);
@@ -779,7 +825,7 @@ namespace HS2StudioMapEditor
                     if (GUILayout.Button(bodies.Count > 0 ? L("新しいフォルダにまとめる") : L("新しいフォルダ"), GUILayout.ExpandWidth(false))) NewFolder(bodies);
                     GUILayout.FlexibleSpace();
                     GUILayout.EndHorizontal();
-                    GUILayout.Label(L("行はドラッグして別の行の上で離すとその下へ入る（「スタジオアイテム」の行の上なら最上段へ）。キャラはフォルダの下か最上段にだけ入る"), rowOffStyle);
+                    if (HelpShown) GUILayout.Label(L("行はドラッグして別の行の上で離すとその下へ入る（「スタジオアイテム」の行の上なら最上段へ）。キャラはフォルダの下か最上段にだけ入る"), rowOffStyle);
                     if (organizeMessage.Length > 0) GUILayout.Label(organizeMessage, rowOffStyle);
                     DrawOrganize();
                 }
@@ -847,10 +893,10 @@ namespace HS2StudioMapEditor
                 GUILayout.Label(L("男キャラの値は相手の女キャラから取る。女キャラも一緒に選ぶ（? の欄）"), warnStyle);
             if (rows.Any(r => r.hAnime && r.female && r.partnerHeight && !r.want1.HasValue))
                 GUILayout.Label(L("女2人の体位の補助1 は相手の女キャラの身長。相手も一緒に選ぶ（? の欄）"), warnStyle);
-            if (rows.Any(r => r.hAnime && r.partnerHeight))
+            if (HelpShown && rows.Any(r => r.hAnime && r.partnerHeight))
                 GUILayout.Label(L("女2人の体位では、補助1 は相手の身長になる。本人の身長はスタジオでは変えられない。" +
                                 "胸は最初に選んだ女キャラの値"), rowOffStyle);
-            if (rows.Any(r => r.hAnime && !r.female))
+            if (HelpShown && rows.Any(r => r.hAnime && !r.female))
                 GUILayout.Label(L("男キャラには最初に選んだ女キャラの値が入る（本編と同じ）。組ごとに選んで押す"), rowOffStyle);
             GUILayout.Space(SectionGap);
         }
@@ -945,8 +991,8 @@ namespace HS2StudioMapEditor
                 if (GUILayout.Button((edited ? "● " : "") + MapLightLabel(l, on, baked), st, GUILayout.ExpandWidth(true))) SelectOnly(map, t);
                 GUILayout.EndHorizontal();
             }
-            GUILayout.Label(L("チェックはライトだけを点け消しする（形は残る）。名前を押すとツリーで選ぶ（向きは回転で変えられる）"), rowOffStyle);
-            if (anyBaked) GUILayout.Label(L("焼き込み専用のライトは、消しても見た目が変わらない（明るさは焼き込み照明に入っている）"), rowOffStyle);
+            if (HelpShown) GUILayout.Label(L("チェックはライトだけを点け消しする（形は残る）。名前を押すとツリーで選ぶ（向きは回転で変えられる）"), rowOffStyle);
+            if (HelpShown && anyBaked) GUILayout.Label(L("焼き込み専用のライトは、消しても見た目が変わらない（明るさは焼き込み照明に入っている）"), rowOffStyle);
         }
 
         private static string MapLightLabel(Light l, bool on, bool baked)
@@ -1252,7 +1298,7 @@ namespace HS2StudioMapEditor
             Sel p = Primary;
             if (p == null)
             {
-                GUILayout.Label(L("ツリーでノードを選ぶか、画面で Ctrl+クリックすると、ここで編集できる"), rowOffStyle);
+                if (HelpShown) GUILayout.Label(L("ツリーでノードを選ぶか、画面で Ctrl+クリックすると、ここで編集できる"), rowOffStyle);
                 return;
             }
 
@@ -1320,7 +1366,7 @@ namespace HS2StudioMapEditor
             if (pad.mode == TransformPad.Mode.Rotate && selection.Any(s => EditState.YawOnly(s.target, s.t)))
                 GUILayout.Label(L("キャラは縦軸（Y）の回転だけ（上の輪・Y のくさび・Y の欄）"), warnStyle);
             // v0.17.0.0: キャラの入ったフォルダはアイテムと同じに回し・拡縮する。中のキャラは位置と縦軸の向きだけが変わる（2026-11-23 作者）
-            if (pad.mode != TransformPad.Mode.Move && selection.Any(s => StudioGroup.HasChar(StudioGroup.FolderOf(s.target, s.t))))
+            if (HelpShown && pad.mode != TransformPad.Mode.Move && selection.Any(s => StudioGroup.HasChar(StudioGroup.FolderOf(s.target, s.t))))
                 GUILayout.Label(pad.mode == TransformPad.Mode.Rotate ? L("フォルダの中のキャラは傾かない（位置と縦軸の向きだけが変わる）")
                                                                      : L("フォルダの中のキャラは大きさが変わらない（位置だけ動く）"), rowOffStyle);
             if (pad.group != null)
@@ -1329,11 +1375,13 @@ namespace HS2StudioMapEditor
             {
                 // v0.13.0.0: 中心だけ動かす（3D ツールのピボット編集）。v0.13.2.0: 文言を「座標原点だけを動かす」に（作者）
                 pad.originOnly = GUILayout.Toggle(pad.originOnly, " " + L("座標原点だけを動かす"), toggleStyle);
-                GUILayout.Label(pad.originOnly
-                    ? (pad.mode == TransformPad.Mode.Scale ? L("座標原点だけを動かすあいだは拡縮しない")
-                       : pad.group != null ? L("studioフォルダの原点だけを動かす・回す。中身は動かさない（Reset で原点を中身の足元の中央に戻す）")
-                       : L("フォルダの原点だけを動かす・回す。中身とフォルダ以外は動かさない"))
-                    : L("フォルダは原点とフォルダの軸を基準に、中身ごと動かす・回す・拡縮する"), rowOffStyle);
+                // v0.22.0.0: 説明を隠しても、拡縮モードで拡縮が効かない知らせだけは出す
+                if (HelpShown || (pad.originOnly && pad.mode == TransformPad.Mode.Scale))
+                    GUILayout.Label(pad.originOnly
+                        ? (pad.mode == TransformPad.Mode.Scale ? L("座標原点だけを動かすあいだは拡縮しない")
+                           : pad.group != null ? L("studioフォルダの原点だけを動かす・回す。中身は動かさない（Reset で原点を中身の足元の中央に戻す）")
+                           : L("フォルダの原点だけを動かす・回す。中身とフォルダ以外は動かさない"))
+                        : L("フォルダは原点とフォルダの軸を基準に、中身ごと動かす・回す・拡縮する"), rowOffStyle);
             }
 
             NodeEdit e = EditState.Get(p.target, p.t);
@@ -1350,7 +1398,7 @@ namespace HS2StudioMapEditor
             GUILayout.Space(SectionGap);
 
             // v0.13.1.0: 表示の Reset は外した。v0.13.2.0: 表示のトグルは「選択中」の行へ移した（2026-11-06 作者）
-            if (selection.Count > 1 && pad.group == null) GUILayout.Label(L("数値は主の選択（最後に選んだもの）の値"), rowOffStyle);
+            if (HelpShown && selection.Count > 1 && pad.group == null) GUILayout.Label(L("数値は主の選択（最後に選んだもの）の値"), rowOffStyle);
 
             // v0.5.0.0: 位置・回転・拡縮は座標操作の UI（TransformPad）で。仕様は documents/MapController 座標操作UI 仕様（案）.md
             pad.Draw(selection.Select(x => new TransformPad.Item { target = x.target, t = x.t }).ToList(),
@@ -1584,7 +1632,7 @@ namespace HS2StudioMapEditor
             }
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
-            GUILayout.Label(L("マップの行は、studioフォルダの行の上で離すとその中へ、studioフォルダの中の行の上ならその前へ並ぶ（「マップ」の行の上ならstudioフォルダから出す）。" +
+            if (HelpShown) GUILayout.Label(L("マップの行は、studioフォルダの行の上で離すとその中へ、studioフォルダの中の行の上ならその前へ並ぶ（「マップ」の行の上ならstudioフォルダから出す）。" +
                             "リストの見かけだけで、マップの実際の親子は変えない"), rowOffStyle);
             if (organizeMessage.Length > 0) GUILayout.Label(organizeMessage, rowOffStyle);
 
@@ -1672,9 +1720,9 @@ namespace HS2StudioMapEditor
                 }
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
-                if (primary is OCIItem)
+                if (HelpShown && primary is OCIItem)
                     GUILayout.Label(L("アイテムの名前は SME がシーンに保存する（バニラはアイテムの名前を保存しないため）"), rowOffStyle);
-                else if (primary is OCIChar)
+                else if (HelpShown && primary is OCIChar)
                     GUILayout.Label(L("キャラの名前は SME がシーンに保存する。変わるのはワークスペースの表示だけで、キャラカードの名前は変わらない"), rowOffStyle);
             }
 
@@ -1781,6 +1829,11 @@ namespace HS2StudioMapEditor
             gripStyle.normal.textColor = new Color(0.6f, 0.6f, 0.65f);
             dangerButtonStyle = new GUIStyle(GUI.skin.button) { fontStyle = FontStyle.Bold };
             dangerButtonStyle.normal.textColor = dangerButtonStyle.hover.textColor = new Color(1f, 0.45f, 0.35f);
+            // v0.22.0.0: 「説明文表示」。枠の無い文字のボタン。出しているときは白、隠しているときは灰色
+            helpOnStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, wordWrap = false, padding = new RectOffset(4, 6, 2, 2) };
+            helpOnStyle.normal.textColor = new Color(0.95f, 0.95f, 0.95f);
+            helpOffStyle = new GUIStyle(helpOnStyle);
+            helpOffStyle.normal.textColor = new Color(0.6f, 0.6f, 0.6f);
         }
     }
 }

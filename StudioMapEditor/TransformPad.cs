@@ -70,8 +70,11 @@ namespace HS2StudioMapEditor
         private bool dragging;
         private Part dragPart;
         private float dragSens;
-        private Vector2 anchorUnity;   // 押した位置（Unity のスクリーン座標）
-        private POINT anchorDesk;      // 同じ位置（デスクトップの座標）
+        private Vector2 anchorUnity;   // 押した位置（Unity のスクリーン座標）。v0.22.3.0 からはずれの確かめ（CheckDrift）にだけ使う
+        private POINT anchorDesk;      // 同じ位置（デスクトップの座標）。動かす量はこれとの差で測る
+        private bool driftLogged;      // v0.22.3.0: ずれのログは1回のドラッグで1回だけ
+        private int driftFrames;
+        private Vector2 driftLast;
         private List<Item> dragItems = new List<Item>();
         private EditState.Change dragChange;   // 取り消しの単位（押してから離すまで）
         private StudioGroup.Upright dragUpright;   // v0.17.0.0: 回しているフォルダの中のキャラの控え（押したときの向き）
@@ -247,13 +250,35 @@ namespace HS2StudioMapEditor
         {
             if (!dragging) return;
             if (!LeftButtonDown) { EndDrag(); return; }
-            Vector2 d = (Vector2)Input.mousePosition - anchorUnity;
+            // v0.22.3.0: 動かす量は Windows のカーソルの位置で測る（戻す先と同じ物差し）。2027-01-02 作者「マウスボタンを押したまま
+            // ドラッグを止めても、操作が続くことがある」。v0.22.2.0 までは Unity の Input.mousePosition（フレームの頭の値）で測り、
+            // 押した位置を Unity と Windows で別々に読んでいたので、動かしながら押すと2つがずれ、カーソルを戻しても差が 0 にならず、
+            // 止めても毎フレームその分だけ動き続けた（カーソルを戻したのが Unity に伝わらないときも同じ）
+            POINT cur;
+            Vector2 d = GetCursorPos(out cur) ? new Vector2(cur.x - anchorDesk.x, anchorDesk.y - cur.y) : Vector2.zero;   // デスクトップは y が下向き
             if (d.sqrMagnitude > 0f)
             {
                 Apply(d);
-                SetCursorPos(anchorDesk.x, anchorDesk.y);   // 次のフレームの Input.mousePosition は押した位置に戻る
+                SetCursorPos(anchorDesk.x, anchorDesk.y);   // 押した位置へ戻す
+                driftFrames = 0;
             }
+            else CheckDrift();
             Input.ResetInputAxes();   // スタジオのカメラ等に渡さない
+        }
+
+        /// <summary>
+        /// v0.22.3.0: 原因の確かめ用。マウスを止めているのに Unity の位置が押した位置からずれたままなら（4フレーム続けて同じずれ）、
+        /// v0.22.2.0 までなら動き続けた分としてログに1行出す。動きには使わない
+        /// </summary>
+        private void CheckDrift()
+        {
+            if (driftLogged) return;
+            Vector2 old = (Vector2)Input.mousePosition - anchorUnity;
+            if (old.sqrMagnitude == 0f || old != driftLast) { driftLast = old; driftFrames = 0; return; }
+            if (++driftFrames < 3) return;
+            driftLogged = true;
+            Plugin.Logger.LogInfo($"[SME-DRAG] マウスを止めているのに、Unity の位置が押した位置から ({old.x:F0}, {old.y:F0}) px ずれている。" +
+                                  "v0.22.2.0 まではこの分だけ毎フレーム動き続けた（今は動かさない）");
         }
 
         /// <summary>パネルの OnGUI の先頭（窓の外）で呼ぶ。Update が離したのを取りこぼしたときの保険</summary>
@@ -369,7 +394,7 @@ namespace HS2StudioMapEditor
             GUILayout.Space(RightColumnMargin);
             GUILayout.EndHorizontal();
 
-            if (mode == Mode.Scale)
+            if (mode == Mode.Scale && EditorPanel.HelpShown)   // v0.22.0.0: 説明文
                 GUILayout.Label(UiText.L("面は2軸を同じ比率で拡縮。非対称に変えるときは右の欄とくさびで"), offStyle);
         }
 
@@ -568,6 +593,7 @@ namespace HS2StudioMapEditor
             dragging = true;
             anchorUnity = Input.mousePosition;
             GetCursorPos(out anchorDesk);
+            driftLogged = false; driftFrames = 0; driftLast = Vector2.zero;
             Cursor.visible = false;
             focusedField = null;
             GUIUtility.keyboardControl = 0;
@@ -598,8 +624,11 @@ namespace HS2StudioMapEditor
             // 見かけのベクトル: パッドの矢印と、画面の上で同じ向きに動く向き（ApparentAxes）
             Vector3 right, toward;
             if (dragItems.Count == 0 && group == null) return;
-            Transform pivot = dragItems.Count > 0 ? dragItems[dragItems.Count - 1].t : null;   // 主の選択（最後）
-            Vector3 pv = group != null ? group.pos : pivot != null ? pivot.position : cam.transform.position + cam.transform.forward;
+            bool hasMain = dragItems.Count > 0 && dragItems[dragItems.Count - 1].t != null;
+            Item main = hasMain ? dragItems[dragItems.Count - 1] : default(Item);   // 主の選択（最後）
+            // v0.21.1.0: 向きは**基準点**（軸を描く点・回転の中心と同じ）で求める。v0.21.0.0 までは Transform の原点で、
+            // 原点がマップの原点にあるマップの物は別の場所の向き（原点がカメラの後ろならカメラの右と手前）で動いた（2027-01-01 作者）
+            Vector3 pv = group != null ? group.pos : hasMain ? Pivot(main) : cam.transform.position + cam.transform.forward;
             ApparentAxes(cam, pv, out right, out toward);
 
             if (dragPart == Part.WedgeX || dragPart == Part.WedgeY || dragPart == Part.WedgeZ)
@@ -638,6 +667,15 @@ namespace HS2StudioMapEditor
                 foreach (Item it in dragItems)
                     if (it.t != null && !EditState.IsFKBone(it.target, it.t) && (dragPart == Part.Up || !YawOnly(it))) RotateWorld(it, a3, deg);
                 GroupRotate(Quaternion.AngleAxis(deg, a3));
+                return;
+            }
+
+            // v0.21.1.0: 床の面の移動は、マウスの動きを床へ映した向き（画面の上でマウスと同じ向きに動く）
+            if (mode == Mode.Move && dragPart == Part.FaceBottom)
+            {
+                Vector3 fd = FloorDelta(cam, pv, d);
+                foreach (Item it in dragItems) if (it.t != null) MoveWorld(it, fd);
+                GroupMove(fd);
                 return;
             }
 
@@ -708,6 +746,43 @@ namespace HS2StudioMapEditor
                 case Part.FaceLeft: a2 = U2; a3 = Vector3.up; b2 = L2; b3 = toward; return true;
                 default: a2 = R2; a3 = right; b2 = L2; b3 = toward; return true;
             }
+        }
+
+        private const float FloorProbePx = 60f;      // 床へ映すときに試す画面上の長さ（ApparentAxes の OnPlane と同じ）
+        private const float FloorMaxStretch = 8f;    // 奥行きの伸ばしの上限。真横に近い角度で1px が何 m にもならないように
+
+        /// <summary>
+        /// v0.21.1.0: 床の面のドラッグの移動量（ワールド）。d はマウスの動き（px、x 右・y 上）。
+        /// 基準点の画面上の位置から d の向きへ少しずらした点を、基準点の高さの水平面へ映し、その向きへ動かす。
+        /// 画面の上で、物はマウスと同じ向きに動く。
+        /// 速さは感度の設定（1px あたり m）をそのまま横の動きに当て、奥行きは遠近で縮んで見える分だけ伸ばす
+        /// （画面の上ではどの向きにも同じ速さに見える。上限 FloorMaxStretch 倍）。
+        /// v0.21.0.0 までは、パッドの2本の矢印の向き（ApparentAxes）に分けて同じ長さずつ動かしていた。
+        /// 物が画面の端にあると、遠近で2本の見かけの長さが違い、斜めにずれた。
+        /// 床に映せない（床をほぼ真横から見ている・基準点がカメラの後ろ）ときは、カメラの右と前へ動かす（CMD のパッドと同じ）
+        /// </summary>
+        private Vector3 FloorDelta(Camera cam, Vector3 pivot, Vector2 d)
+        {
+            float len = d.magnitude;
+            if (len < 1e-6f) return Vector3.zero;
+            Vector2 dn = d / len;
+            Vector3 sp = cam.WorldToScreenPoint(pivot);
+            if (sp.z > 0f && !cam.orthographic)
+            {
+                float mpp = 2f * sp.z * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Screen.height;   // 基準点の奥行きでの 1px あたりの m
+                Ray ray = cam.ScreenPointToRay(new Vector3(sp.x + dn.x * FloorProbePx, sp.y + dn.y * FloorProbePx, 0f));
+                float enter;
+                if (mpp > 1e-7f && new Plane(Vector3.up, pivot).Raycast(ray, out enter))
+                {
+                    Vector3 w = ray.GetPoint(enter) - pivot;
+                    w.y = 0f;
+                    float stretch = w.magnitude / (FloorProbePx * mpp);   // 横の動きなら 1、奥行きは 1 より大きい
+                    if (stretch > 1e-3f) return w.normalized * (len * dragSens * Mathf.Min(stretch, FloorMaxStretch));
+                }
+            }
+            Vector3 r = Flat(cam.transform.right, cam.transform.up);
+            Vector3 f = Flat(cam.transform.forward, cam.transform.up);   // 真下を見ているときは画面の上を前に
+            return (r * dn.x + f * dn.y) * (len * dragSens);
         }
 
         /// <summary>d = s * a + t * b を解く（面のドラッグをパッドの2本の矢印の向きに分ける）</summary>

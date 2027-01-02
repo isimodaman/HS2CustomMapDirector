@@ -35,7 +35,7 @@ namespace HS2StudioMapEditor
     {
         public const string GUID = HS2MapEdit.MapEditFormat.ExtendedDataId;   // com.isimodaman.hs2.studiomapeditor
         public const string PluginName = "HS2-Studio Map Editor";
-        public const string Version = "0.21.0.0";
+        public const string Version = "0.22.3.0";
 
         internal static new ManualLogSource Logger;
         internal static Plugin Instance;
@@ -47,6 +47,7 @@ namespace HS2StudioMapEditor
         internal static ConfigEntry<float> CfgScale;
         internal static ConfigEntry<Vector2> CfgWindowPosition;
         internal static ConfigEntry<Vector2> CfgWindowSize;
+        internal static ConfigEntry<bool> CfgShowHelp;   // v0.22.0.0: 説明文の表示（パネルのボタンで切り替える。CM には出さない）
         // v0.6.1.0: 座標操作のマウス感度（モードごとの最小・最大）。押した位置で最小〜最大を選ぶ
         // （パッドは中心〜外側、くさびは左端〜右端）。[0]=移動 [1]=回転 [2]=拡縮
         internal static ConfigEntry<float>[] CfgSensMin = new ConfigEntry<float>[3];
@@ -76,6 +77,11 @@ namespace HS2StudioMapEditor
             // v0.12.0.0: パネルの大きさ。角のドラッグで変える（高さは 1080 と画面の高さまで）
             CfgWindowSize = Config.Bind("1. General", "Panel Size", new Vector2(460f, 860f),
                 UiText.Describe("パネルの大きさ", "パネルの大きさ（右下の角をドラッグして変える）"));
+            // v0.22.0.0: 説明文（操作の説明）を出すか。パネルの上の「説明文表示」で切り替え、状態だけをここに覚える。
+            // 切り替えはパネルでするので CM には出さない（2027-01-01 作者。慣れたら消して、リストの面積を広く取る）
+            CfgShowHelp = Config.Bind("1. General", "Show Help", true, new ConfigDescription(
+                "Show the help text in the panel. Switched with the button at the top of the panel / パネルの説明文を出す。パネルの上のボタンで切り替える",
+                null, new ConfigurationManagerAttributes { Browsable = false }));
             // v0.6.1.0: 旧 "2. Step"（< > ボタンの刻み）は、ボタンを外した v0.5.0.0 から使われていないので廃止。
             // 既定値は 作者 が触って決めた値（2026-10-26。移動を 0.002〜0.1 に。回転・拡縮は最初の値のまま）。
             // 項目名の頭の数字は設定画面の並び順のためだった（v0.21.0.0 から並びは Describe が決めるので、画面の名前には付けない）
