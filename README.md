@@ -13,10 +13,13 @@ Honey Select 2 / Honey Select 2 Libido DX 向けの BepInEx プラグイン。
 
 ## Concept / コンセプト
 
-**Studio and the main game have drifted too far apart as content. This plugin is one link in a
-chain that connects them again:**
+**Studio and the main game share the same content, yet as things stand, aren't the ways you play
+them too far apart?**\
+**This plugin is one link in a chain that reconnects them and creates a functional synergy between
+the two.**
 
-**スタジオと本編は、コンテンツとして離れすぎています。本プラグインは、両者をつなぎ直す鎖の一部です。**
+**現状のスタジオと本編は、同じコンテンツでありながら遊び方が離れすぎているのではないでしょうか。**\
+**本プラグインは、それをつなぎ直し両者の機能的シナジーを創生するための鎖のひとつです。**
 
 **Custom maps you build in Studio can be enjoyed in main-game play as well.**
 
