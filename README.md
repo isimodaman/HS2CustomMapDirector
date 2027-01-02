@@ -6,8 +6,8 @@ you built in **Studio** into the **main game's H scenes**.
 Honey Select 2 / Honey Select 2 Libido DX 向けの BepInEx プラグイン。
 **スタジオ**で組んだマップやシーンを、**本編の H シーン**へ持ち込みます。
 
-> **Version 0.40.0.2 (beta)** — usable, but see [Known limitations](#known-limitations--既知の制限).
-> **v0.40.0.2（β版）** — 実用可能ですが [既知の制限](#known-limitations--既知の制限) を確認してください。
+> **Version 0.40.0.3 (beta)** — usable, but see [Known limitations](#known-limitations--既知の制限).
+> **v0.40.0.3（β版）** — 実用可能ですが [既知の制限](#known-limitations--既知の制限) を確認してください。
 
 ---
 
@@ -53,17 +53,17 @@ The links in the chain are meant to mature together. This plugin alone is only p
 
 ## What it does / 何ができるか
 
-| | |
-|---|---|
-| **Load a Studio scene** / シーンの読み込み | Reads a Studio scene PNG and places its items, its base map and its lights in the H scene / スタジオのシーン PNG を読み、アイテム・ベースマップ・ライトを H シーンに置く |
-| **Load a Studio map mod** / スタジオ用マップの読み込み | Places a Studio map `.zipmod` directly / スタジオ用マップの `.zipmod` をそのまま置く |
-| **Position adjustment** / 座標調整 | Move, rotate and scale what you loaded with a drag pad or number fields, singly or as a group, with undo and redo / 読み込んだものを、ドラッグのパッドか数値欄で、単体またはまとめて移動・回転・拡縮（取り消し・やり直し可） |
-| **Lighting and look** / 照明と見た目 | Saves the vanilla screen effects, the DHH setup and CMD's own lighting with each configuration, and restores them on load, automatically. Loading a scene applies the scene's own look / バニラの画面効果・DHH の設定・CMD 自身の照明を、設定ごとに自動で保存・復元する。シーンを読むと、そのシーンの見た目を当てる |
-| **Blank Stage and the ADV** / Blank Stage と ADV | On the blank base map, skips the opening ADV and keeps your layout as the background of the ADV after H / 空のベースマップでは、冒頭の ADV を飛ばし、H の後の ADV の背景に配置を残す |
-| **Saved configurations** / 設定の保存 | Saves the whole setup under a name and restores it later / 構成一式を名前を付けて保存し、あとで復元する |
-| **Map edits** / マップの編集 | Saves edits made in the main game with HS2 Studio Map Editor together with the configuration / HS2 Studio Map Editor で本編のマップをいじった分も、設定と一緒に保存する |
-| **Integrations** / 連携 | Composition Director, HS2 Light Config Saver, DHH / Composition Director・HS2 Light Config Saver・DHH |
-| **Japanese or English** / 日本語・英語 | The panel and the settings in ConfigurationManager can be shown in English. Choose it in `Language` / パネルと ConfigurationManager の設定画面を英語でも出せる。`Language` で選ぶ |
+|                                                        |                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Load a Studio scene** / シーンの読み込み             | Reads a Studio scene PNG and places its items, its base map and its lights in the H scene / スタジオのシーン PNG を読み、アイテム・ベースマップ・ライトを H シーンに置く                                                                                                                                            |
+| **Load a Studio map mod** / スタジオ用マップの読み込み | Places a Studio map `.zipmod` directly / スタジオ用マップの `.zipmod` をそのまま置く                                                                                                                                                                                                                                |
+| **Position adjustment** / 座標調整                     | Move, rotate and scale what you loaded with a drag pad or number fields, singly or as a group, with undo and redo / 読み込んだものを、ドラッグのパッドか数値欄で、単体またはまとめて移動・回転・拡縮（取り消し・やり直し可）                                                                                        |
+| **Lighting and look** / 照明と見た目                   | Saves the vanilla screen effects, the DHH setup and CMD's own lighting with each configuration, and restores them on load, automatically. Loading a scene applies the scene's own look / バニラの画面効果・DHH の設定・CMD 自身の照明を、設定ごとに自動で保存・復元する。シーンを読むと、そのシーンの見た目を当てる |
+| **Blank Stage and the ADV** / Blank Stage と ADV       | On the blank base map, skips the opening ADV and keeps your layout as the background of the ADV after H / 空のベースマップでは、冒頭の ADV を飛ばし、H の後の ADV の背景に配置を残す                                                                                                                                |
+| **Saved configurations** / 設定の保存                  | Saves the whole setup under a name and restores it later / 構成一式を名前を付けて保存し、あとで復元する                                                                                                                                                                                                             |
+| **Map edits** / マップの編集                           | Saves edits made in the main game with HS2 Studio Map Editor together with the configuration / HS2 Studio Map Editor で本編のマップをいじった分も、設定と一緒に保存する                                                                                                                                             |
+| **Integrations** / 連携                                | Composition Director, HS2 Light Config Saver, DHH / Composition Director・HS2 Light Config Saver・DHH                                                                                                                                                                                                               |
+| **Japanese or English** / 日本語・英語                 | The panel and the settings in ConfigurationManager can be shown in English. Choose it in `Language` / パネルと ConfigurationManager の設定画面を英語でも出せる。`Language` で選ぶ                                                                                                                                   |
 
 ### What gets saved / 設定に入るもの
 
@@ -88,16 +88,16 @@ camera sets to it, and DHH loads a `.dhs` of the same name.
 
 ## Requirements / 動作環境
 
-| | |
-|---|---|
-| Game / ゲーム | Honey Select 2, Honey Select 2 Libido DX |
-| Runs in / 対象 | Main game only (H scenes) / 本編専用（H シーン） |
-| Platform | Unity 2018.4.11f1 base |
-| BepInEx | **5.4.23.2 (Mono x64)** — built and tested / ビルド・動作確認 |
-| Required / 必須 | BepisPlugins (Sideloader, ExtensibleSaveFormat) |
-| Bundled / 同梱 | `AssetsTools.NET.dll`, `netstandard.dll`, `System.IO.Compression.dll`, `System.IO.Compression.FileSystem.dll` (see [License](#license--ライセンス)) |
-| Recommended | [ConfigurationManager](https://github.com/BepInEx/BepInEx.ConfigurationManager) |
-| Optional / 任意 | HS2 Studio Map Editor, Composition Director, HS2 Light Config Saver, DHH, HS2_DependencyLoader |
+|                 |                                                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Game / ゲーム   | Honey Select 2, Honey Select 2 Libido DX                                                                                                            |
+| Runs in / 対象  | Main game only (H scenes) / 本編専用（H シーン）                                                                                                    |
+| Platform        | Unity 2018.4.11f1 base                                                                                                                              |
+| BepInEx         | **5.4.23.2 (Mono x64)** — built and tested / ビルド・動作確認                                                                                       |
+| Required / 必須 | BepisPlugins (Sideloader, ExtensibleSaveFormat)                                                                                                     |
+| Bundled / 同梱  | `AssetsTools.NET.dll`, `netstandard.dll`, `System.IO.Compression.dll`, `System.IO.Compression.FileSystem.dll` (see [License](#license--ライセンス)) |
+| Recommended     | [ConfigurationManager](https://github.com/BepInEx/BepInEx.ConfigurationManager)                                                                     |
+| Optional / 任意 | HS2 Studio Map Editor, Composition Director, HS2 Light Config Saver, DHH, HS2_DependencyLoader                                                      |
 
 **No hotkey is assigned by default.** The panel opens by itself only on the blank base map
 (`[CMD] Blank Stage`). On any other map you need a hotkey, so ConfigurationManager is
@@ -122,6 +122,15 @@ On this map CMD also changes how the ADV scenes before and after H play; see
 このマップでは、H の前後の ADV の流れも CMD が変えます。
 [Blank Stage と ADV](#blank-stage-and-the-adv--blank-stage-と-adv) を参照してください。
 
+The small plugin HS2-BetterHScenes ADV Fix is also included. It is not part of CMD and works on
+every map. If you adjust H positions with Better H Scenes, the last adjustment (for example, the
+whole body tilted for a position) stays on the characters in the ADV after H; this plugin puts
+it back when H ends. See [its README](HS2-BetterHScenes_AdvFix/README.md).
+
+小さなプラグイン HS2-BetterHScenes ADV Fix も同梱しています。CMD の一部ではなく、どのマップでも働きます。
+Better H Scenes で H の体位を補正していると、最後の補正（体位のために全身を傾けた、など）が H の後の ADV でも
+キャラに残ります。本プラグインは、それを H の終わりに元へ戻します。[その README](HS2-BetterHScenes_AdvFix/README.md) を参照してください。
+
 ---
 
 ## Installation / インストール
@@ -129,9 +138,13 @@ On this map CMD also changes how the ADV scenes before and after H play; see
 1. Copy the `BepInEx` and `mods` folders from the archive into the game folder (the one
    containing `HoneySelect2.exe`). Everything lands in the right place. The archive also contains
    HS2 Studio Map Editor; leave out `BepInEx\plugins\HS2StudioMapEditor\` if you do not want it.
+   It also contains HS2-BetterHScenes ADV Fix, which is only needed with Better H Scenes; leave out
+   `BepInEx\plugins\HS2_BetterHScenesAdvFix\` if you do not use Better H Scenes.
    アーカイブの `BepInEx` と `mods` フォルダを、ゲームのフォルダ（`HoneySelect2.exe` があるところ）に
    そのままコピーします。全部が正しい場所に入ります。アーカイブには HS2 Studio Map Editor も
    入っています。使わない場合は `BepInEx\plugins\HS2StudioMapEditor\` を除いてください。
+   HS2-BetterHScenes ADV Fix も入っています。要るのは Better H Scenes を使っているときだけです。
+   使っていない場合は `BepInEx\plugins\HS2_BetterHScenesAdvFix\` を除いてください。
 
    ```
    BepInEx\plugins\HS2CustomMapDirector\
@@ -144,14 +157,18 @@ On this map CMD also changes how the ADV scenes before and after H play; see
        HS2StudioMapEditor.dll
        AssetsTools.NET.dll
        netstandard.dll
+   BepInEx\plugins\HS2_BetterHScenesAdvFix\   (HS2-BetterHScenes ADV Fix)
+       HS2_BetterHScenesAdvFix.dll
    mods\
        [CMD] Blank Stage.zipmod
    ```
 
 2. Launch the game once so the config file is generated.
    一度ゲームを起動して設定ファイルを生成させます。
+
 3. In ConfigurationManager, set:
    ConfigurationManager で次を設定します。
+
    - `General / Language / 言語` — `日本語` (default) or `English` / `日本語`（既定）か `English`
    - `Paths / Scene PNG folder` (`シーン PNG のフォルダ`) — the folder with your Studio scene PNGs / スタジオのシーン PNG を置いたフォルダ
    - `Paths / Zipmod folder` (`zipmod のフォルダ`) — the folder with your Studio map mods / スタジオ用マップ MOD を置いたフォルダ
@@ -209,17 +226,17 @@ The section has three columns.
 
 セクションは3列です。
 
-| Column / 列 | |
-|---|---|
-| Left / 左 | Three rows, each an icon and a wedge with 5 steps. Press a wedge and drag. Where you press sets the sensitivity: the narrow left end moves finely, the wide right end moves a lot / 3行。各行はアイコンと5段のくさび。くさびを押してドラッグします。押した位置で感度が決まり、左の細いところほど細かく、右の太いところほど大きく動きます |
-| Middle / 中 | Number fields `Pos Y` / `Pos X` / `Pos Z` / `Rot Y` / `Scale` (in %). Absolute values; what you type is applied as is. With several items ticked, they show the group as a whole / 数値欄（`Scale` は %）。絶対値で、打ち込んだ値をそのまま当てます。複数にチェックを入れているときは、まとめたグループの値です |
-| Right / 右 | The list of loaded items, with `全選択` / `全解除` / `選択削除` / `↶ Undo` / `↷ Redo`. The ticked items move together / 読み込んだものの一覧。チェックを入れたものをまとめて動かします |
+| Column / 列 |                                                                                                                                                                                                                                                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Left / 左   | Three rows, each an icon and a wedge with 5 steps. Press a wedge and drag. Where you press sets the sensitivity: the narrow left end moves finely, the wide right end moves a lot / 3行。各行はアイコンと5段のくさび。くさびを押してドラッグします。押した位置で感度が決まり、左の細いところほど細かく、右の太いところほど大きく動きます |
+| Middle / 中 | Number fields `Pos Y` / `Pos X` / `Pos Z` / `Rot Y` / `Scale` (in %). Absolute values; what you type is applied as is. With several items ticked, they show the group as a whole / 数値欄（`Scale` は %）。絶対値で、打ち込んだ値をそのまま当てます。複数にチェックを入れているときは、まとめたグループの値です                          |
+| Right / 右  | The list of loaded items, with `全選択` / `全解除` / `選択削除` / `↶ Undo` / `↷ Redo`. The ticked items move together / 読み込んだものの一覧。チェックを入れたものをまとめて動かします                                                                                                                                                   |
 
-| Row / 行 | Drag / ドラッグ |
-|---|---|
-| 1 | Horizontal move, as seen on screen: drag right to move right, drag up to move away / 水平移動。画面の見た目どおりで、右へ引けば右へ、上へ引けば奥へ |
-| 2 | A vertical drag moves up and down; a horizontal drag rotates around Y. One drag does only one of them, whichever direction you moved first / 縦に引くと上下、横に引くと Y 軸の回転。1回のドラッグで効くのは、最初に動かした向きの片方だけ |
-| 3 | Uniform scale. Drag right or up to enlarge / 均一の拡縮。右か上へ引くと大きくなる |
+| Row / 行 | Drag / ドラッグ                                                                                                                                                                                                                           |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1        | Horizontal move, as seen on screen: drag right to move right, drag up to move away / 水平移動。画面の見た目どおりで、右へ引けば右へ、上へ引けば奥へ                                                                                       |
+| 2        | A vertical drag moves up and down; a horizontal drag rotates around Y. One drag does only one of them, whichever direction you moved first / 縦に引くと上下、横に引くと Y 軸の回転。1回のドラッグで効くのは、最初に動かした向きの片方だけ |
+| 3        | Uniform scale. Drag right or up to enlarge / 均一の拡縮。右か上へ引くと大きくなる                                                                                                                                                         |
 
 **Rotation and scaling pivot on the point where the line of sight from the center of the screen
 meets the object's base plane** (the horizontal plane at the height of its origin). Bring the spot
@@ -249,10 +266,10 @@ MapKey は DHH が探す名前で、設定を読み込んでいればその設�
 
 ### Two ways to use it / 2通りの使い方
 
-| | On the blank base map / 空のベースマップで | On an existing map / 既存のマップで |
-|---|---|---|
-| For / 用途 | Bringing over a map you built in Studio / スタジオで組んだマップを持ち込む | Adding a few things, small touch-ups / 少し物を足す・小さな手直し |
-| Base / 土台 | `[CMD] Blank Stage` (empty) / 中身が空 | Any vanilla or mod H scene map / バニラ・MOD の H シーン用マップ |
+|                          | On the blank base map / 空のベースマップで                                    | On an existing map / 既存のマップで                                         |
+| ------------------------ | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| For / 用途               | Bringing over a map you built in Studio / スタジオで組んだマップを持ち込む    | Adding a few things, small touch-ups / 少し物を足す・小さな手直し           |
+| Base / 土台              | `[CMD] Blank Stage` (empty) / 中身が空                                        | Any vanilla or mod H scene map / バニラ・MOD の H シーン用マップ            |
 | Map edits / マップの編集 | Not available (edit the scene in Studio) / できない（シーンはスタジオで編集） | Available with HS2 Studio Map Editor / HS2 Studio Map Editor があればできる |
 
 ### Old Map Controller scenes / 古い Map Controller のシーン
@@ -281,19 +298,19 @@ panel or DHH separately; saving and loading the configuration is all it takes.
 
 ### The three layers / 3つの層
 
-| Layer / 層 | What is stored / 記憶するもの | Where / 保存先 |
-|---|---|---|
-| **Vanilla screen effects** / バニラの画面効果 | Every value of the H scene's screen-effect panel: bloom, AO, depth of field, color grading, fog, sun shafts, ambient light (sky / equator / ground), reflection probe, vignette, SSR, self shadow / H シーンの画面効果パネルの値すべて: ブルーム・AO・被写界深度・色調整・フォグ・サンシャフト・環境光（3色）・リフレクションプローブ・ビネット・SSR・セルフシャドウ | `<name>.json` |
-| **DHH** | DHH's whole setup at the time you save / 保存したときの DHH の設定一式 | `DHH_Data\<name>.dhs` |
-| **CMD's own lighting** / CMD 自身の照明 | The character light (color, intensity, direction, shadow, sub light), whether the vanilla ambient light is on, and 明るさ補正 (the `環境光` / `ライト` / `影` multipliers). Scene lights are rebuilt from the loaded scene PNG / キャラライト（色・強度・向き・影・サブライト）、バニラの環境光のオン・オフ、明るさ補正（`環境光` / `ライト` / `影` の倍率）。シーン内のライトは、読み込んだシーン PNG から作り直す | `<name>.json` |
+| Layer / 層                                    | What is stored / 記憶するもの                                                                                                                                                                                                                                                                                                                                                                                       | Where / 保存先        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| **Vanilla screen effects** / バニラの画面効果 | Every value of the H scene's screen-effect panel: bloom, AO, depth of field, color grading, fog, sun shafts, ambient light (sky / equator / ground), reflection probe, vignette, SSR, self shadow / H シーンの画面効果パネルの値すべて: ブルーム・AO・被写界深度・色調整・フォグ・サンシャフト・環境光（3色）・リフレクションプローブ・ビネット・SSR・セルフシャドウ                                                | `<name>.json`         |
+| **DHH**                                       | DHH's whole setup at the time you save / 保存したときの DHH の設定一式                                                                                                                                                                                                                                                                                                                                              | `DHH_Data\<name>.dhs` |
+| **CMD's own lighting** / CMD 自身の照明       | The character light (color, intensity, direction, shadow, sub light), whether the vanilla ambient light is on, and 明るさ補正 (the `環境光` / `ライト` / `影` multipliers). Scene lights are rebuilt from the loaded scene PNG / キャラライト（色・強度・向き・影・サブライト）、バニラの環境光のオン・オフ、明るさ補正（`環境光` / `ライト` / `影` の倍率）。シーン内のライトは、読み込んだシーン PNG から作り直す | `<name>.json`         |
 
 ### On save and on load / 保存と読み込みのとき
 
-| Layer / 層 | Save / 保存 | Load / 読み込み |
-|---|---|---|
-| Vanilla screen effects / バニラの画面効果 | Takes the screen-effect panel's current values / 画面効果のパネルの今の値を取る | Writes them back; the panel shows the restored values / 書き戻す。パネルにも戻した値が出る |
-| DHH | Has DHH write its current setup as `DHH_Data\<name>.dhs`. An existing file is kept once as `.dhs.bak` / DHH に今の設定を `DHH_Data\<名前>.dhs` として書かせる。同名のファイルは `.dhs.bak` に1世代だけ残す | DHH reads `<name>.dhs`, or its default if there is none. DHH sets itself up again on every scene change (the ADV too) and loads its default while doing so, so CMD applies the `.dhs` again each time / DHH が `<名前>.dhs` を読む（無ければ DHH の既定）。DHH はシーンが変わるたび（ADV も）に初期化し直して既定を読むので、CMD はそのたびに `.dhs` を当て直す |
-| CMD's own lighting / CMD 自身の照明 | Takes the character light (from the light itself, not the panel's sliders), the vanilla ambient on/off and 明るさ補正 / キャラライト（パネルのスライダーではなくライトの実体から）・バニラの環境光のオン・オフ・明るさ補正を取る | Restores them. 明るさ補正 is set before the items load, so the scene's lights are created already corrected / 戻す。明るさ補正はアイテムを読む前に合わせるので、シーン内のライトは補正済みで作られる |
+| Layer / 層                                | Save / 保存                                                                                                                                                                                                                      | Load / 読み込み                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vanilla screen effects / バニラの画面効果 | Takes the screen-effect panel's current values / 画面効果のパネルの今の値を取る                                                                                                                                                  | Writes them back; the panel shows the restored values / 書き戻す。パネルにも戻した値が出る                                                                                                                                                                                                                                                                      |
+| DHH                                       | Has DHH write its current setup as `DHH_Data\<name>.dhs`. An existing file is kept once as `.dhs.bak` / DHH に今の設定を `DHH_Data\<名前>.dhs` として書かせる。同名のファイルは `.dhs.bak` に1世代だけ残す                       | DHH reads `<name>.dhs`, or its default if there is none. DHH sets itself up again on every scene change (the ADV too) and loads its default while doing so, so CMD applies the `.dhs` again each time / DHH が `<名前>.dhs` を読む（無ければ DHH の既定）。DHH はシーンが変わるたび（ADV も）に初期化し直して既定を読むので、CMD はそのたびに `.dhs` を当て直す |
+| CMD's own lighting / CMD 自身の照明       | Takes the character light (from the light itself, not the panel's sliders), the vanilla ambient on/off and 明るさ補正 / キャラライト（パネルのスライダーではなくライトの実体から）・バニラの環境光のオン・オフ・明るさ補正を取る | Restores them. 明るさ補正 is set before the items load, so the scene's lights are created already corrected / 戻す。明るさ補正はアイテムを読む前に合わせるので、シーン内のライトは補正済みで作られる                                                                                                                                                            |
 
 The DHH part can be turned off with `DHH の設定も一緒に保存` (saving) and `DHH 連携` (loading).
 
@@ -331,14 +348,14 @@ put back when you reset the setup or leave the H scene.
 シーン PNG を読み込むと、次のものをシーンから取り出して H シーンに当てます。
 配置を初期化するか H シーンを抜けると元に戻します。
 
-| | |
-|---|---|
-| Ambient light (sky / equator / ground) / 環境光（3色） | `RenderSettings` |
-| Color grading (saturation, brightness, contrast) / 色調整（彩度・明度・コントラスト） | The vanilla map LUT is removed / バニラのマップ用 LUT は外す |
-| Screen effects (9 groups) / 画面効果（9系統） | Bloom, AO, DOF, Vignette, SSR, reflection probe, Fog, sun shafts, self shadow |
-| Character light / キャラライト | Color, intensity, direction, shadow / 色・強度・向き・影 |
-| Scene lights / シーン内のライト | The 9 vanilla light types only / バニラの9種だけ |
-| The map's own lights / マップに入っているライト | Lights switched off in HS2 Studio Map Editor's `マップのライト` are switched off here too / HS2 Studio Map Editor の `マップのライト` で消したライトは、本編でも消す |
+|                                                                                       |                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ambient light (sky / equator / ground) / 環境光（3色）                                | `RenderSettings`                                                                                                                                                     |
+| Color grading (saturation, brightness, contrast) / 色調整（彩度・明度・コントラスト） | The vanilla map LUT is removed / バニラのマップ用 LUT は外す                                                                                                         |
+| Screen effects (9 groups) / 画面効果（9系統）                                         | Bloom, AO, DOF, Vignette, SSR, reflection probe, Fog, sun shafts, self shadow                                                                                        |
+| Character light / キャラライト                                                        | Color, intensity, direction, shadow / 色・強度・向き・影                                                                                                             |
+| Scene lights / シーン内のライト                                                       | The 9 vanilla light types only / バニラの9種だけ                                                                                                                     |
+| The map's own lights / マップに入っているライト                                       | Lights switched off in HS2 Studio Map Editor's `マップのライト` are switched off here too / HS2 Studio Map Editor の `マップのライト` で消したライトは、本編でも消す |
 
 **A saved configuration wins over the scene.** While a configuration is loaded (or right after you
 save one), its screen effects and character light stay in place, even if you load another scene PNG
@@ -358,21 +375,21 @@ Studio and the main game do not render identically, so the same scene can look b
 設定のセクションの明るさ補正は、そのための補正値で、設定ごとに保存されます。
 **スタジオと見た目を完全に一致させることは目的にしていません。**
 
-| Row / 行 | Range / 範囲 | |
-|---|---|---|
-| `環境光` | ×0.1–×3 | The scene's ambient light / シーンの環境光 |
-| `ライト` | ×0.1–×3 | The lights created from the scene / シーンから作ったライトの強さ |
-| `影` | ×0–×1 | Shadow strength of every light that casts shadows, including lights built into a map mod; the DHH light and the character light DHH controls are left to DHH. Vanilla self shadow is only on or off, so this is where its darkness is set / 影を落とすライトすべての影の強さ（マップ MOD に入っているライトも含む。DHH ライトと、DHH が受け持つキャラライトは DHH に任せる）。バニラのセルフシャドウはオン・オフしかないので、濃さはここで決める |
+| Row / 行 | Range / 範囲 |                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `環境光` | ×0.1–×3      | The scene's ambient light / シーンの環境光                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `ライト` | ×0.1–×3      | The lights created from the scene / シーンから作ったライトの強さ                                                                                                                                                                                                                                                                                                                                                                                 |
+| `影`     | ×0–×1        | Shadow strength of every light that casts shadows, including lights built into a map mod; the DHH light and the character light DHH controls are left to DHH. Vanilla self shadow is only on or off, so this is where its darkness is set / 影を落とすライトすべての影の強さ（マップ MOD に入っているライトも含む。DHH ライトと、DHH が受け持つキャラライトは DHH に任せる）。バニラのセルフシャドウはオン・オフしかないので、濃さはここで決める |
 
 To the right of 明るさ補正 are three buttons, stacked. They are common to all configurations.
 
 明るさ補正の右に、ボタンが3つ縦に並んでいます。どれも全設定に共通です。
 
-| Button / ボタン | Default / 既定 | |
-|---|---|---|
-| `DHHライト軸線固定` | OFF | Keeps the DHH light's direction fixed in the world, so it does not turn with the camera. DHH's light-direction sliders then work in world space / DHH ライトの向きをワールドに固定し、カメラを回しても一緒に回らないようにする。DHH の光の向きのスライダーはワールド基準になる |
-| `ADV中は補正オフ` | ON | Treats 明るさ補正 as ×1 during the ADV before and after H. It only has an effect when a Blank Stage setup is carried over into the ADV after H / H の前後の ADV の間、明るさ補正を ×1 として扱う。効くのは Blank Stage の配置を事後の ADV に持ち越したときだけ |
-| `CMD補正` | ON (back to ON at every start / 起動するたびに ON) | OFF treats 明るさ補正 as ×1 for now. The slider values stay as they are and are what a saved configuration stores / OFF の間は明るさ補正を ×1 として扱う。スライダーの値はそのまま残り、設定に保存されるのもその値 |
+| Button / ボタン     | Default / 既定                                     |                                                                                                                                                                                                                                                                                |
+| ------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DHHライト軸線固定` | OFF                                                | Keeps the DHH light's direction fixed in the world, so it does not turn with the camera. DHH's light-direction sliders then work in world space / DHH ライトの向きをワールドに固定し、カメラを回しても一緒に回らないようにする。DHH の光の向きのスライダーはワールド基準になる |
+| `ADV中は補正オフ`   | ON                                                 | Treats 明るさ補正 as ×1 during the ADV before and after H. It only has an effect when a Blank Stage setup is carried over into the ADV after H / H の前後の ADV の間、明るさ補正を ×1 として扱う。効くのは Blank Stage の配置を事後の ADV に持ち越したときだけ                 |
+| `CMD補正`           | ON (back to ON at every start / 起動するたびに ON) | OFF treats 明るさ補正 as ×1 for now. The slider values stay as they are and are what a saved configuration stores / OFF の間は明るさ補正を ×1 として扱う。スライダーの値はそのまま残り、設定に保存されるのもその値                                                             |
 
 ### Help for DHH / DHH への手当て
 
@@ -380,11 +397,11 @@ CMD also smooths over a few things in DHH.
 
 CMD は DHH のいくつかの点も手当てしています。
 
-| | |
-|---|---|
-| **DHH light direction** / DHH ライトの向き | DHH turns its light with the camera. `DHHライト軸線固定` (above) fixes it in the world / DHH は自分のライトをカメラと一緒に回す。`DHHライト軸線固定`（上）でワールドに固定できる |
-| **HDRI button** / HDRI ボタン | DHH's HDRI button sometimes only reloads the previous image ("Custom HDRI pic loaded.") and leaves HDRI off. CMD clears DHH's remembered HDRI path while HDRI is not selected, so the button always opens the file dialog. Automatic / DHH の HDRI ボタンは、前の画像を読み直すだけで（「Custom HDRI pic loaded.」）HDRI がオフのままになることがある。HDRI を選んでいない間は DHH が覚えている HDRI のパスを CMD が消すので、ボタンはいつもファイラーを開く。自動 |
-| **`.dhs` after a scene change** / シーンが変わったあとの `.dhs` | DHH loads its default every time it sets itself up again. CMD applies the configuration's `.dhs` again afterwards. Automatic / DHH は初期化し直すたびに既定を読む。CMD はそのあとで設定の `.dhs` を当て直す。自動 |
+|                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **DHH light direction** / DHH ライトの向き                      | DHH turns its light with the camera. `DHHライト軸線固定` (above) fixes it in the world / DHH は自分のライトをカメラと一緒に回す。`DHHライト軸線固定`（上）でワールドに固定できる                                                                                                                                                                                                                                                                                   |
+| **HDRI button** / HDRI ボタン                                   | DHH's HDRI button sometimes only reloads the previous image ("Custom HDRI pic loaded.") and leaves HDRI off. CMD clears DHH's remembered HDRI path while HDRI is not selected, so the button always opens the file dialog. Automatic / DHH の HDRI ボタンは、前の画像を読み直すだけで（「Custom HDRI pic loaded.」）HDRI がオフのままになることがある。HDRI を選んでいない間は DHH が覚えている HDRI のパスを CMD が消すので、ボタンはいつもファイラーを開く。自動 |
+| **`.dhs` after a scene change** / シーンが変わったあとの `.dhs` | DHH loads its default every time it sets itself up again. CMD applies the configuration's `.dhs` again afterwards. Automatic / DHH は初期化し直すたびに既定を読む。CMD はそのあとで設定の `.dhs` を当て直す。自動                                                                                                                                                                                                                                                  |
 
 ### Not saved per configuration / 設定ごとには保存しないもの
 
@@ -408,10 +425,10 @@ section of the configuration.
 `[CMD] Blank Stage` では、H シーンが始まる時点ではまだ何も置かれていないので、H の前後の ADV が
 空の舞台で流れてしまいます。CMD はこれを次のように扱います。どちらも設定項目の `Scene` で切れます。
 
-| | |
-|---|---|
-| **Before H** / H の前 | Choosing Blank Stage in free H (the lobby) skips the opening ADV and goes straight to the H scene. This includes the first H with a girl. Other first-time events skipped this way are not used up; they play the next time you choose another map / フリーH（ロビー）で Blank Stage を選ぶと、冒頭の ADV を飛ばして直接 H シーンに入ります。その子と初めての H も同じです。こうして飛ばしたほかの初回のイベントは消化されず、次に別のマップを選んだときに流れます |
-| **After H** / H の後 | The layout stays as the background of the ADV after H, together with its lighting (baked lighting, ambient light, fog, the map's post-processing, the reflection probe). It is cleared when the ADV moves on to another scene. After the first H with a girl, the first-meeting farewell plays as usual / 配置はそのまま H の後の ADV の背景に残ります。照明（焼き込み照明・環境光・フォグ・マップのポストプロセス・映り込みのプローブ）も一緒です。ADV から別のシーンへ移るときに片付けます。その子と初めての H の後は、いつもどおり初対面の別れ際が流れます |
+|                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Before H** / H の前 | Choosing Blank Stage in free H (the lobby) skips the opening ADV and goes straight to the H scene. This includes the first H with a girl. Other first-time events skipped this way are not used up; they play the next time you choose another map / フリーH（ロビー）で Blank Stage を選ぶと、冒頭の ADV を飛ばして直接 H シーンに入ります。その子と初めての H も同じです。こうして飛ばしたほかの初回のイベントは消化されず、次に別のマップを選んだときに流れます                                                                                            |
+| **After H** / H の後  | The layout stays as the background of the ADV after H, together with its lighting (baked lighting, ambient light, fog, the map's post-processing, the reflection probe). It is cleared when the ADV moves on to another scene. After the first H with a girl, the first-meeting farewell plays as usual / 配置はそのまま H の後の ADV の背景に残ります。照明（焼き込み照明・環境光・フォグ・マップのポストプロセス・映り込みのプローブ）も一緒です。ADV から別のシーンへ移るときに片付けます。その子と初めての H の後は、いつもどおり初対面の別れ際が流れます |
 
 - **Characters in the ADV stand at Blank Stage's fixed spot (the origin).** Depending on your layout
   they may stand inside furniture.
@@ -429,37 +446,37 @@ section of the configuration.
 
 ## Integrations / 連携
 
-| Plugin | What happens / 動作 |
-|---|---|
-| **HS2 Studio Map Editor** | Edits made in the main game are saved into the configuration (`mapEdit`). Without the editor, CMD still applies saved edits itself, but you cannot change them / 本編でいじった分を設定（`mapEdit`）に保存。エディタが無くても保存済みの編集は CMD が当てる（変更はできない） |
-| **Composition Director** | Follows the configuration name and switches its camera sets / 設定名に追従してカメラの設定を切り替える |
-| **HS2 Light Config Saver** | Follows the configuration name. The H scene light itself is saved by CMD / 設定名に追従。H シーンの光源そのものは CMD が保存する |
-| **DHH** | Its setup is saved and restored with each configuration, and follows the map when no configuration is loaded. CMD also fixes the DHH light's direction on request and works around the HDRI button. See [Lighting and look](#lighting-and-look--照明と見た目) / 設定ごとに保存・復元し、設定を読み込んでいないときはマップに追従する。DHH ライトの向きの固定（任意）と HDRI ボタンの回避も CMD が受け持つ。[照明と見た目](#lighting-and-look--照明と見た目) を参照 |
-| **HS2_DependencyLoader** | Lets hooh-style map mods load their texture bundles / hooh 系のマップ MOD の依存バンドル（テクスチャ等）を読ませる |
+| Plugin                     | What happens / 動作                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **HS2 Studio Map Editor**  | Edits made in the main game are saved into the configuration (`mapEdit`). Without the editor, CMD still applies saved edits itself, but you cannot change them / 本編でいじった分を設定（`mapEdit`）に保存。エディタが無くても保存済みの編集は CMD が当てる（変更はできない）                                                                                                                                                                                      |
+| **Composition Director**   | Follows the configuration name and switches its camera sets / 設定名に追従してカメラの設定を切り替える                                                                                                                                                                                                                                                                                                                                                             |
+| **HS2 Light Config Saver** | Follows the configuration name. The H scene light itself is saved by CMD / 設定名に追従。H シーンの光源そのものは CMD が保存する                                                                                                                                                                                                                                                                                                                                   |
+| **DHH**                    | Its setup is saved and restored with each configuration, and follows the map when no configuration is loaded. CMD also fixes the DHH light's direction on request and works around the HDRI button. See [Lighting and look](#lighting-and-look--照明と見た目) / 設定ごとに保存・復元し、設定を読み込んでいないときはマップに追従する。DHH ライトの向きの固定（任意）と HDRI ボタンの回避も CMD が受け持つ。[照明と見た目](#lighting-and-look--照明と見た目) を参照 |
+| **HS2_DependencyLoader**   | Lets hooh-style map mods load their texture bundles / hooh 系のマップ MOD の依存バンドル（テクスチャ等）を読ませる                                                                                                                                                                                                                                                                                                                                                 |
 
 ---
 
 ## Configuration / 設定項目
 
-| Section | Key | Default | |
-|---|---|---|---|
-| General | `Language` | `Japanese` | Language of the panel and of the settings screen. Radio buttons `日本語` / `English` / パネルと設定画面の表示の言語。ラジオボタンで `日本語` / `English` |
-| General | `Enable Plugin` | `true` | Turns the plugin on or off / プラグインの有効・無効 |
-| UI | `UI Hotkey` | *(none / なし)* | Opens and closes the panel / パネルの開閉 |
-| UI | `UI 表示倍率` | `1.0` | Panel scale, 0.5–1.5. Lower it if the panel does not fit / パネルの拡大縮小。収まらないとき下げる |
-| Paths | `Scene PNG Folder` | *(empty / 空)* | Where scene PNGs are / シーン PNG のフォルダ |
-| Paths | `Zipmod Folder` | *(empty / 空)* | Where Studio map mods are / スタジオ用マップ MOD のフォルダ |
-| Link | `DHH 連携` | `true` | Loads `<MapKey>.dhs` / `<MapKey>.dhs` を読む |
-| Link | `DHH の設定も一緒に保存` | `true` | Saving a configuration also saves the DHH setup as `<name>.dhs` / 設定の保存で、DHH の設定も `<名前>.dhs` に保存する |
-| Scene | `シーン内ライトを再現` | `true` | Creates the scene's lights / シーンのライトを作る |
-| Scene | `シーンの環境光を再現` | `true` | Applies the scene's ambient light / シーンの環境光を当てる |
-| Scene | `シーンの色調整を再現` | `true` | Applies the scene's color grading / シーンの色調整を当てる |
-| Scene | `Blank Stage では冒頭の ADV を飛ばす` | `true` | Skips the opening ADV on Blank Stage / Blank Stage では冒頭の ADV を飛ばして直接 H へ |
-| Scene | `Blank Stage では事後の ADV に配置を持ち越す` | `true` | Keeps the layout as the background of the ADV after H / H の後の ADV の背景に配置を残す |
-| Pad | `移動の感度 最小` / `移動の感度 最大` | `0.005` / `1.0` | Move per pixel at wedge step 1 / step 5. Steps in between are interpolated exponentially / くさびの1段目・5段目での 1px あたりの移動量。間の段は指数でつなぐ |
-| Pad | `回転の感度 最小` / `回転の感度 最大` | `0.02` / `1.0` | Rotation, degrees per pixel / 回転。1px あたりの度 |
-| Pad | `拡縮の感度 最小` / `拡縮の感度 最大` | `0.0002` / `0.01` | Scale, ratio per pixel / 拡縮。1px あたりの比率 |
-| Debug | `Show Debug Info` | `false` | Extra buttons and detailed logs, including how long the Studio lists take to load / 診断用のボタンと詳しいログ（スタジオのリストの読み込みにかかった時間も） |
+| Section | Key                                           | Default           |                                                                                                                                                              |
+| ------- | --------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| General | `Language`                                    | `Japanese`        | Language of the panel and of the settings screen. Radio buttons `日本語` / `English` / パネルと設定画面の表示の言語。ラジオボタンで `日本語` / `English`     |
+| General | `Enable Plugin`                               | `true`            | Turns the plugin on or off / プラグインの有効・無効                                                                                                          |
+| UI      | `UI Hotkey`                                   | *(none / なし)*   | Opens and closes the panel / パネルの開閉                                                                                                                    |
+| UI      | `UI 表示倍率`                                 | `1.0`             | Panel scale, 0.5–1.5. Lower it if the panel does not fit / パネルの拡大縮小。収まらないとき下げる                                                            |
+| Paths   | `Scene PNG Folder`                            | *(empty / 空)*    | Where scene PNGs are / シーン PNG のフォルダ                                                                                                                 |
+| Paths   | `Zipmod Folder`                               | *(empty / 空)*    | Where Studio map mods are / スタジオ用マップ MOD のフォルダ                                                                                                  |
+| Link    | `DHH 連携`                                    | `true`            | Loads `<MapKey>.dhs` / `<MapKey>.dhs` を読む                                                                                                                 |
+| Link    | `DHH の設定も一緒に保存`                      | `true`            | Saving a configuration also saves the DHH setup as `<name>.dhs` / 設定の保存で、DHH の設定も `<名前>.dhs` に保存する                                         |
+| Scene   | `シーン内ライトを再現`                        | `true`            | Creates the scene's lights / シーンのライトを作る                                                                                                            |
+| Scene   | `シーンの環境光を再現`                        | `true`            | Applies the scene's ambient light / シーンの環境光を当てる                                                                                                   |
+| Scene   | `シーンの色調整を再現`                        | `true`            | Applies the scene's color grading / シーンの色調整を当てる                                                                                                   |
+| Scene   | `Blank Stage では冒頭の ADV を飛ばす`         | `true`            | Skips the opening ADV on Blank Stage / Blank Stage では冒頭の ADV を飛ばして直接 H へ                                                                        |
+| Scene   | `Blank Stage では事後の ADV に配置を持ち越す` | `true`            | Keeps the layout as the background of the ADV after H / H の後の ADV の背景に配置を残す                                                                      |
+| Pad     | `移動の感度 最小` / `移動の感度 最大`         | `0.005` / `1.0`   | Move per pixel at wedge step 1 / step 5. Steps in between are interpolated exponentially / くさびの1段目・5段目での 1px あたりの移動量。間の段は指数でつなぐ |
+| Pad     | `回転の感度 最小` / `回転の感度 最大`         | `0.02` / `1.0`    | Rotation, degrees per pixel / 回転。1px あたりの度                                                                                                           |
+| Pad     | `拡縮の感度 最小` / `拡縮の感度 最大`         | `0.0002` / `0.01` | Scale, ratio per pixel / 拡縮。1px あたりの比率                                                                                                              |
+| Debug   | `Show Debug Info`                             | `false`           | Extra buttons and detailed logs, including how long the Studio lists take to load / 診断用のボタンと詳しいログ（スタジオのリストの読み込みにかかった時間も） |
 
 明るさ補正 and the three buttons to its right are set in the panel, not here. They are kept in the
 config file but not shown in ConfigurationManager; `CMD補正` is not kept at all.
@@ -482,11 +499,11 @@ Key の列は設定ファイルの中の名前で、どちらの言語でも変�
 
 ## Saved data / データの保存先
 
-| | |
-|---|---|
-| Configurations / 設定 | `UserData\setting_CustomMap Director\<name>.json` |
-| DHH setup saved with a configuration / 設定と一緒に保存した DHH の設定 | `DHH_Data\<name>.dhs` (previous one: `.dhs.bak` / 前のもの: `.dhs.bak`) |
-| Static-batch cache / 静的バッチのキャッシュ | `BepInEx\cache\HS2MapEdit_Unbatch\` (safe to delete; rebuilt when needed / 消してよい。必要になれば作り直す) |
+|                                                                        |                                                                                                              |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Configurations / 設定                                                  | `UserData\setting_CustomMap Director\<name>.json`                                                            |
+| DHH setup saved with a configuration / 設定と一緒に保存した DHH の設定 | `DHH_Data\<name>.dhs` (previous one: `.dhs.bak` / 前のもの: `.dhs.bak`)                                      |
+| Static-batch cache / 静的バッチのキャッシュ                            | `BepInEx\cache\HS2MapEdit_Unbatch\` (safe to delete; rebuilt when needed / 消してよい。必要になれば作り直す) |
 
 `設定フォルダを開く` in the settings section opens the configuration folder.
 
@@ -589,26 +606,26 @@ HS2 Studio Map Editor は本編でこの接頭辞を見て、CMD のものには
 
 ### Source map / ソースの地図
 
-| File | |
-|---|---|
-| `hs2importer_main.cs` | The plugin's main part, divided by `// ==== … ====` section markers (UI modes, Studio.Info init, asset resolution, ambient / color grading / screen effects / character light, scene import, config save/load, integrations, item management, undo, static batching). `HS2_ImporterCore` is a partial class; the files below add to it / 本体。`// ==== … ====` の区切りで分けてある。`HS2_ImporterCore` は partial で、下のファイルが続きを持つ |
-| `CmdPad.cs` | The position adjustment pad: wedges, number fields, target list, redo / 座標調整のパッド。くさび・数値欄・対象の一覧・やり直し |
-| `BlankStageAdv.cs` | Skips the opening ADV on Blank Stage / Blank Stage で冒頭の ADV を飛ばす |
-| `AdvCarryOver.cs` | Carries the layout and its lighting into the ADV after H / 事後の ADV へ配置と照明を持ち越す |
-| `DhhLightPin.cs` | `DHHライト軸線固定` |
-| `DhhHdriFix.cs` | Works around DHH's HDRI button / DHH の HDRI ボタンの不具合の回避 |
-| `CorrectionToggles.cs` | `ADV中は補正オフ` and `CMD補正`: when 明るさ補正 is in effect / いつ明るさ補正を効かせるか |
-| `ShadowStrength.cs` | 明るさ補正 `影` |
-| `Assets/*.png` | Pad icons and the wedge image, embedded in the DLL. The wedge's 5 steps are read from transparent gaps in the image, so a redrawn image only needs to replace the file / パッドのアイコンとくさびの絵。DLL に埋め込む。くさびの5段の境目は絵の透明な隙間から読むので、描き直した絵はファイルを差し替えるだけで合う |
-| `MapEditorBridge.cs` | Finds HS2 Studio Map Editor at run time and exchanges map edits; applies them itself when the editor is absent / エディタを実行時に探して編集を受け渡す。エディタが無ければ自分で当てる |
-| `Shared/MapEditFormat.cs` | The map-edit format, **shared with HS2 Studio Map Editor** (linked into both projects). The only definition of the format / マップの編集の保存形式。**エディタと共有**（両方のプロジェクトからリンク）。形式の定義はここだけ |
-| `Shared/UiText.cs` | Japanese / English display, **shared with HS2 Studio Map Editor**: the `Language` setting, its radio buttons, and translated names in ConfigurationManager / 日英の表示（**エディタと共有**）。`Language` の設定とそのラジオボタン、ConfigurationManager の名前の訳 |
-| `Lang.xml` | The English text for the panel and the settings, embedded in the DLL. Each entry maps the Japanese source text to English / パネルと設定の英語の文。DLL に埋め込む。日本語の原文から英語への対応表 |
-| `Shared/StaticUnbatch/MapBundleSource.cs` | Reads the original map bundle and takes objects out of a static batch / 元のマップのバンドルを読み、静的バッチから物を外す |
-| `Shared/StaticUnbatch/FastBundle.cs` | Minimal reader for UnityFS bundles, with its own LZ4 unpacker / UnityFS バンドルの最小限の読み手（LZ4 の自前展開つき） |
-| `Shared/StaticUnbatch/LightmapToggle.cs` | Turns a map's baked lighting off and back on / マップの焼き込み照明の切り替え |
-| `HS2-BlankStage/` | The blank base map: Unity builder (`UnityAssets/Editor/BlankStageBuilder.cs`, Unity 2018.4.11f1) and packer (`pack_blankstage.py`) / 空のベースマップ。Unity のビルダーと zipmod への梱包 |
-| `tools/` | Verification scripts. Not shipped / 検証用のスクリプト。配布しない |
+| File                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `hs2importer_main.cs`                     | The plugin's main part, divided by `// ==== … ====` section markers (UI modes, Studio.Info init, asset resolution, ambient / color grading / screen effects / character light, scene import, config save/load, integrations, item management, undo, static batching). `HS2_ImporterCore` is a partial class; the files below add to it / 本体。`// ==== … ====` の区切りで分けてある。`HS2_ImporterCore` は partial で、下のファイルが続きを持つ |
+| `CmdPad.cs`                               | The position adjustment pad: wedges, number fields, target list, redo / 座標調整のパッド。くさび・数値欄・対象の一覧・やり直し                                                                                                                                                                                                                                                                                                                   |
+| `BlankStageAdv.cs`                        | Skips the opening ADV on Blank Stage / Blank Stage で冒頭の ADV を飛ばす                                                                                                                                                                                                                                                                                                                                                                         |
+| `AdvCarryOver.cs`                         | Carries the layout and its lighting into the ADV after H / 事後の ADV へ配置と照明を持ち越す                                                                                                                                                                                                                                                                                                                                                     |
+| `DhhLightPin.cs`                          | `DHHライト軸線固定`                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `DhhHdriFix.cs`                           | Works around DHH's HDRI button / DHH の HDRI ボタンの不具合の回避                                                                                                                                                                                                                                                                                                                                                                                |
+| `CorrectionToggles.cs`                    | `ADV中は補正オフ` and `CMD補正`: when 明るさ補正 is in effect / いつ明るさ補正を効かせるか                                                                                                                                                                                                                                                                                                                                                       |
+| `ShadowStrength.cs`                       | 明るさ補正 `影`                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `Assets/*.png`                            | Pad icons and the wedge image, embedded in the DLL. The wedge's 5 steps are read from transparent gaps in the image, so a redrawn image only needs to replace the file / パッドのアイコンとくさびの絵。DLL に埋め込む。くさびの5段の境目は絵の透明な隙間から読むので、描き直した絵はファイルを差し替えるだけで合う                                                                                                                               |
+| `MapEditorBridge.cs`                      | Finds HS2 Studio Map Editor at run time and exchanges map edits; applies them itself when the editor is absent / エディタを実行時に探して編集を受け渡す。エディタが無ければ自分で当てる                                                                                                                                                                                                                                                          |
+| `Shared/MapEditFormat.cs`                 | The map-edit format, **shared with HS2 Studio Map Editor** (linked into both projects). The only definition of the format / マップの編集の保存形式。**エディタと共有**（両方のプロジェクトからリンク）。形式の定義はここだけ                                                                                                                                                                                                                     |
+| `Shared/UiText.cs`                        | Japanese / English display, **shared with HS2 Studio Map Editor**: the `Language` setting, its radio buttons, and translated names in ConfigurationManager / 日英の表示（**エディタと共有**）。`Language` の設定とそのラジオボタン、ConfigurationManager の名前の訳                                                                                                                                                                              |
+| `Lang.xml`                                | The English text for the panel and the settings, embedded in the DLL. Each entry maps the Japanese source text to English / パネルと設定の英語の文。DLL に埋め込む。日本語の原文から英語への対応表                                                                                                                                                                                                                                               |
+| `Shared/StaticUnbatch/MapBundleSource.cs` | Reads the original map bundle and takes objects out of a static batch / 元のマップのバンドルを読み、静的バッチから物を外す                                                                                                                                                                                                                                                                                                                       |
+| `Shared/StaticUnbatch/FastBundle.cs`      | Minimal reader for UnityFS bundles, with its own LZ4 unpacker / UnityFS バンドルの最小限の読み手（LZ4 の自前展開つき）                                                                                                                                                                                                                                                                                                                           |
+| `Shared/StaticUnbatch/LightmapToggle.cs`  | Turns a map's baked lighting off and back on / マップの焼き込み照明の切り替え                                                                                                                                                                                                                                                                                                                                                                    |
+| `HS2-BlankStage/`                         | The blank base map: Unity builder (`UnityAssets/Editor/BlankStageBuilder.cs`, Unity 2018.4.11f1) and packer (`pack_blankstage.py`) / 空のベースマップ。Unity のビルダーと zipmod への梱包                                                                                                                                                                                                                                                        |
+| `tools/`                                  | Verification scripts. Not shipped / 検証用のスクリプト。配布しない                                                                                                                                                                                                                                                                                                                                                                               |
 
 `hs2importer_main.cs` is **UTF-8 with BOM**; the other source files are UTF-8 without BOM.
 `.gitattributes` turns off line-ending conversion.
@@ -624,16 +641,16 @@ implementation in the plugin, because `JsonUtility` returns `{}` under BepInEx.
 **設定 `<名前>.json`** — 形式の版数は `"4"`。プラグイン内の小さな JSON 実装で読み書きします
 （`JsonUtility` は BepInEx の下で `{}` を返すため使いません）。
 
-| Key | |
-|---|---|
-| `configVersion`, `pluginVersion`, `savedAt`, `itemCount` | Who saved what and when / いつ・どの版で・何件保存したか |
-| `vanillaMapVisible`, `vanillaAmbientLight` | Vanilla map and ambient light state. Absent in old files / バニラのマップと環境光。古いファイルには無い |
-| `screenEffect` | Screen-effect panel values. When present, the scene's ambient / color grading are not applied / 画面効果パネルの値。あればシーンの環境光・色調整は当てない |
-| `charaLight` | H scene light, taken from the light itself (not from the panel's sliders) / H シーンの光源。値はパネルのスライダーではなくライトの実体から取る |
-| `ambientScale`, `lightScale` | 明るさ補正 multipliers (0.1–3). The ambient colors in `screenEffect` already include `ambientScale`. Absent in files saved before v0.35.0.0 / 明るさ補正の倍率（0.1〜3）。`screenEffect` の環境光3色は `ambientScale` を掛けた後の色。v0.35.0.0 より前のファイルには無い |
-| `shadowScale` | 明るさ補正 `影` (0–1). Absent in files saved before v0.37.0.0 / 明るさ補正の `影`（0〜1）。v0.37.0.0 より前のファイルには無い |
-| `mapEdit` | `{"version": 1, "data": {…}}`, HS2 Studio Map Editor's format as is. Omitted when there are no edits / エディタの保存形式そのまま。編集が無ければキーごと書かない |
-| `loadedMaps[]` | `type` (`"zipmod"` / `"scenePng"`), `zipmodFileName`, `guid`, `modName`, `posX`, `posY`, `posZ`, `rotationY`, `scale` |
+| Key                                                      |                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `configVersion`, `pluginVersion`, `savedAt`, `itemCount` | Who saved what and when / いつ・どの版で・何件保存したか                                                                                                                                                                                                                 |
+| `vanillaMapVisible`, `vanillaAmbientLight`               | Vanilla map and ambient light state. Absent in old files / バニラのマップと環境光。古いファイルには無い                                                                                                                                                                  |
+| `screenEffect`                                           | Screen-effect panel values. When present, the scene's ambient / color grading are not applied / 画面効果パネルの値。あればシーンの環境光・色調整は当てない                                                                                                               |
+| `charaLight`                                             | H scene light, taken from the light itself (not from the panel's sliders) / H シーンの光源。値はパネルのスライダーではなくライトの実体から取る                                                                                                                           |
+| `ambientScale`, `lightScale`                             | 明るさ補正 multipliers (0.1–3). The ambient colors in `screenEffect` already include `ambientScale`. Absent in files saved before v0.35.0.0 / 明るさ補正の倍率（0.1〜3）。`screenEffect` の環境光3色は `ambientScale` を掛けた後の色。v0.35.0.0 より前のファイルには無い |
+| `shadowScale`                                            | 明るさ補正 `影` (0–1). Absent in files saved before v0.37.0.0 / 明るさ補正の `影`（0〜1）。v0.37.0.0 より前のファイルには無い                                                                                                                                            |
+| `mapEdit`                                                | `{"version": 1, "data": {…}}`, HS2 Studio Map Editor's format as is. Omitted when there are no edits / エディタの保存形式そのまま。編集が無ければキーごと書かない                                                                                                        |
+| `loadedMaps[]`                                           | `type` (`"zipmod"` / `"scenePng"`), `zipmodFileName`, `guid`, `modName`, `posX`, `posY`, `posZ`, `rotationY`, `scale`                                                                                                                                                    |
 
 New keys are added without raising the version. Readers ignore keys they do not know.
 
@@ -647,37 +664,37 @@ New keys are added without raising the version. Readers ignore keys they do not 
 
 **Published to other plugins / ほかのプラグインに公開しているもの**
 
-| | |
-|---|---|
+|                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `HS2_ImporterCore.CurrentConfigName` (static string) | Name of the configuration last saved or loaded. `null` when there is none, or after the play space has returned to vanilla (resetting the placement, deleting all placed items, entering or leaving an H scene). Adding or removing some items does not clear it, so it does not guarantee that the current setup matches the configuration / 最後に保存または読み込んだ設定の名前。無いとき、およびプレイ空間がバニラに戻ったとき（配置状況の初期化・置いたアイテムを全部消した・Hシーンに入る／抜ける）は `null`。一部のアイテムを足した・消しただけでは変わらないので、今の構成が設定と一致していることは保証しない |
-| `HS2_ImporterCore.ConfigLoadSerial` (static int) | Incremented each time the name is set (on save, and when a load has **finished**) or cleared, even if the name is unchanged. Decide whether to reload by comparing the name, not this number / 名前を立てたとき（保存時と、読み込みが**終わったとき**）と解除したときに +1。名前が同じでも増える。読み直すかどうかは、この番号ではなく名前の比較で決めること |
+| `HS2_ImporterCore.ConfigLoadSerial` (static int)     | Incremented each time the name is set (on save, and when a load has **finished**) or cleared, even if the name is unchanged. Decide whether to reload by comparing the name, not this number / 名前を立てたとき（保存時と、読み込みが**終わったとき**）と解除したときに +1。名前が同じでも増える。読み直すかどうかは、この番号ではなく名前の比較で決めること                                                                                                                                                                                                                                                           |
 
 **Called by reflection, no reference / 参照なしで、実行時に型名で呼んでいるもの**
 
-| Target | |
-|---|---|
-| `HS2StudioMapEditor.GameBridge` | `MapEditCount()`, `ExportMapEdit()`, `ImportMapEdit(int, IDictionary)` |
-| `Sideloader.Sideloader.Zipmods` (internal) | Locates a map bundle inside a zipmod (archive path and offset) / zipmod の中のマップのバンドルの場所 |
-| DHH `LoadGraphicSetting(string)` | Applies a `.dhs` by full path; an empty string means DHH's default / `.dhs` をフルパスで当てる。空文字で DHH の既定 |
-| DHH `SaveGraphicSetting(string)` (private) | Saves the DHH setup together with a configuration / 設定と一緒に DHH の設定を保存する |
-| DHH `isIniting`, `postEffectInited` (private) | Tells when DHH's own init has finished. The init loads DHH's default, so the `.dhs` is applied again after it / DHH の初期化の終わりを見る。初期化が既定を読むので、そのあとで `.dhs` を当て直す |
-| DHH `SkyboxID`, `CusHDRI` (private) | The HDRI button workaround / HDRI ボタンの回避 |
-| DHH `DHHLight`, `GraphicColor`, `MainLight` (private) | `DHHライト軸線固定`, and keeping DHH's lights out of `影` / DHHライト軸線固定と、`影` から DHH のライトを外すため |
-| `Manager.Sound._audioListener` (non-public) | The game's own AudioListener, to tell it apart from ones left in map mods / ゲーム本体の AudioListener。マップ MOD に残ったものと見分けるため |
-| `Dependency.LoadDependency` (HS2_DependencyLoader) | Loads a mod's dependency bundles first / MOD の依存バンドルを先に読ませる |
-| `Renderer.SetStaticBatchInfo` (internal) | Takes a renderer out of its static batch / 静的バッチから外す |
+| Target                                                |                                                                                                                                                                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `HS2StudioMapEditor.GameBridge`                       | `MapEditCount()`, `ExportMapEdit()`, `ImportMapEdit(int, IDictionary)`                                                                                                                           |
+| `Sideloader.Sideloader.Zipmods` (internal)            | Locates a map bundle inside a zipmod (archive path and offset) / zipmod の中のマップのバンドルの場所                                                                                             |
+| DHH `LoadGraphicSetting(string)`                      | Applies a `.dhs` by full path; an empty string means DHH's default / `.dhs` をフルパスで当てる。空文字で DHH の既定                                                                              |
+| DHH `SaveGraphicSetting(string)` (private)            | Saves the DHH setup together with a configuration / 設定と一緒に DHH の設定を保存する                                                                                                            |
+| DHH `isIniting`, `postEffectInited` (private)         | Tells when DHH's own init has finished. The init loads DHH's default, so the `.dhs` is applied again after it / DHH の初期化の終わりを見る。初期化が既定を読むので、そのあとで `.dhs` を当て直す |
+| DHH `SkyboxID`, `CusHDRI` (private)                   | The HDRI button workaround / HDRI ボタンの回避                                                                                                                                                   |
+| DHH `DHHLight`, `GraphicColor`, `MainLight` (private) | `DHHライト軸線固定`, and keeping DHH's lights out of `影` / DHHライト軸線固定と、`影` から DHH のライトを外すため                                                                                |
+| `Manager.Sound._audioListener` (non-public)           | The game's own AudioListener, to tell it apart from ones left in map mods / ゲーム本体の AudioListener。マップ MOD に残ったものと見分けるため                                                    |
+| `Dependency.LoadDependency` (HS2_DependencyLoader)    | Loads a mod's dependency bundles first / MOD の依存バンドルを先に読ませる                                                                                                                        |
+| `Renderer.SetStaticBatchInfo` (internal)              | Takes a renderer out of its static batch / 静的バッチから外す                                                                                                                                    |
 
 **Harmony patches / Harmony パッチ**
 
-| Target | |
-|---|---|
-| `Studio.Info.LoadItemColorData` (finalizer) | Swallows a `NullReferenceException` caused by some mods' item data, which would otherwise abort loading of the whole Studio table / 一部 MOD のアイテムデータで出る例外を握り潰す。放っておくとスタジオの表の読み込み全体が止まる |
-| `Studio.ObjectInfo.Load` (prefix) | Peeks the item key (`dicKey`) the importer would discard. Active only while CMD parses a scene / 取り込みで読み捨てられるアイテムのキーを先読みする。CMD がシーンを解析している間だけ |
-| `HS2.GlobalHS2Calc.GetGeneralEventNo` (postfix) | Returns -1 for Blank Stage, so the lobby loads the H scene without the opening ADV / Blank Stage なら -1 を返し、ロビーが冒頭の ADV を通らず H シーンを読む |
-| The lobby's start confirmation (prefix / postfix) | A compiler-generated lambda in `HS2.LobbyMapSelectUI`, found by its call to `GetGeneralEventNo`. Lets event 24 (first H) through the check above / `HS2.LobbyMapSelectUI` の中のラムダ（名前はコンパイラ任せなので、`GetGeneralEventNo` を呼んでいるもので探す）。イベント 24（初めての H）も上の判定を通す |
-| `HScene.EndProcADV` (prefix) | Puts event 24 back, so the ADV after H is the first-meeting farewell / イベント 24 に戻し、事後の ADV を初対面の別れ際にする |
-| `Manager.Scene.LoadReserve` / `LoadReserveAsync` (prefix) | Carries the layout into the ADV after H, and clears it when the ADV moves on / 事後の ADV へ配置を持ち越し、ADV を出るときに片付ける |
-| DHH `DHH_Main.ApplyGraphicSetting` (postfix ×2) | `DHHライト軸線固定` and the HDRI button workaround. Patched once DHH is loaded / DHHライト軸線固定と HDRI ボタンの回避。DHH が読み込まれてから当てる |
+| Target                                                    |                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Studio.Info.LoadItemColorData` (finalizer)               | Swallows a `NullReferenceException` caused by some mods' item data, which would otherwise abort loading of the whole Studio table / 一部 MOD のアイテムデータで出る例外を握り潰す。放っておくとスタジオの表の読み込み全体が止まる                                                                           |
+| `Studio.ObjectInfo.Load` (prefix)                         | Peeks the item key (`dicKey`) the importer would discard. Active only while CMD parses a scene / 取り込みで読み捨てられるアイテムのキーを先読みする。CMD がシーンを解析している間だけ                                                                                                                       |
+| `HS2.GlobalHS2Calc.GetGeneralEventNo` (postfix)           | Returns -1 for Blank Stage, so the lobby loads the H scene without the opening ADV / Blank Stage なら -1 を返し、ロビーが冒頭の ADV を通らず H シーンを読む                                                                                                                                                 |
+| The lobby's start confirmation (prefix / postfix)         | A compiler-generated lambda in `HS2.LobbyMapSelectUI`, found by its call to `GetGeneralEventNo`. Lets event 24 (first H) through the check above / `HS2.LobbyMapSelectUI` の中のラムダ（名前はコンパイラ任せなので、`GetGeneralEventNo` を呼んでいるもので探す）。イベント 24（初めての H）も上の判定を通す |
+| `HScene.EndProcADV` (prefix)                              | Puts event 24 back, so the ADV after H is the first-meeting farewell / イベント 24 に戻し、事後の ADV を初対面の別れ際にする                                                                                                                                                                                |
+| `Manager.Scene.LoadReserve` / `LoadReserveAsync` (prefix) | Carries the layout into the ADV after H, and clears it when the ADV moves on / 事後の ADV へ配置を持ち越し、ADV を出るときに片付ける                                                                                                                                                                        |
+| DHH `DHH_Main.ApplyGraphicSetting` (postfix ×2)           | `DHHライト軸線固定` and the HDRI button workaround. Patched once DHH is loaded / DHHライト軸線固定と HDRI ボタンの回避。DHH が読み込まれてから当てる                                                                                                                                                        |
 
 ### Design decisions / 設計上の判断
 
@@ -840,7 +857,6 @@ it can still be read and converted.
 マップの中の物を編集するという発想は、mikke 氏の **Map Controller** によるものです。
 Map Controller で作ったシーンも読み込み・変換できます。
 
-
 ---
 
 ## License / ライセンス
@@ -855,8 +871,8 @@ at build time remain the property of their respective owners and are not covered
 
 ### Bundled files / 同梱物
 
-| File | License |
-|---|---|
-| `AssetsTools.NET.dll` | [AssetsTools.NET](https://github.com/nesrak1/AssetsTools.NET) — MIT |
-| `netstandard.dll` | .NET Standard facade — MIT |
+| File                                                                | License                                                                                                                                                                  |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AssetsTools.NET.dll`                                               | [AssetsTools.NET](https://github.com/nesrak1/AssetsTools.NET) — MIT                                                                                                      |
+| `netstandard.dll`                                                   | .NET Standard facade — MIT                                                                                                                                               |
 | `System.IO.Compression.dll`, `System.IO.Compression.FileSystem.dll` | [Mono](https://github.com/mono/mono) class libraries — MIT. Used to read `.zipmod` files; the game does not ship them / `.zipmod` を読むのに使う。ゲームには入っていない |

@@ -7,8 +7,9 @@
 zip の中は、解凍した中身をゲームのフォルダへそのままコピーすれば正しい場所に入る並び:
   BepInEx/plugins/HS2CustomMapDirector/  CMD と、CMD が使う DLL
   BepInEx/plugins/HS2StudioMapEditor/    HS2 Studio Map Editor
+  BepInEx/plugins/HS2_BetterHScenesAdvFix/  HS2-BetterHScenes ADV Fix（v0.40.0.3 から同梱。CMD とは別のプラグイン）
   mods/[CMD] Blank Stage.zipmod
-  README_CustomMapDirector.md / README_StudioMapEditor.md / LICENSE   （これだけはコピー不要）
+  README_CustomMapDirector.md / README_StudioMapEditor.md / README_BetterHScenesAdvFix.md / LICENSE   （これだけはコピー不要）
 
 DLL はビルドの出力（bin/Release）から取る。Blank Stage はゲームの mods にあるものを取る
 （作り方は HS2-BlankStage/pack_blankstage.py。ここでは作らない）。
@@ -29,13 +30,17 @@ def version(path, pattern):
 cmd_ver = version(os.path.join(ROOT, 'hs2importer_main.cs'), r'public const string Version = "([\d.]+)"')
 sme_ver = version(os.path.join(ROOT, 'StudioMapEditor', 'Plugin.cs'), r'public const string Version = "([\d.]+)"')
 bs_ver = version(os.path.join(ROOT, 'HS2-BlankStage', 'pack_blankstage.py'), r"VERSION\s*=\s*'([\d.]+)'")
+ADVFIX = os.path.join(ROOT, 'HS2-BetterHScenes_AdvFix')
+adv_ver = version(os.path.join(ADVFIX, 'BetterHScenesAdvFix.cs'), r'public const string PluginVersion = "([\d.]+)"')
 
 # README の版数は手で書くので、ソースの定数と合っているか確かめる（汎用ツール開発規則 §2）
-for readme, ver in ((os.path.join(ROOT, 'README.md'), cmd_ver), (os.path.join(ROOT, 'StudioMapEditor', 'README.md'), sme_ver)):
+for readme, ver in ((os.path.join(ROOT, 'README.md'), cmd_ver), (os.path.join(ROOT, 'StudioMapEditor', 'README.md'), sme_ver),
+                    (os.path.join(ADVFIX, 'README.md'), adv_ver)):
     text = open(readme, encoding='utf-8').read()
     assert ('**Version %s (beta)**' % ver) in text and ('**v%s（β版）**' % ver) in text, '%s の版数が %s ではない' % (readme, ver)
 
 lib = os.path.join(ROOT, 'lib')
+blank_stage = os.path.join(GAME, 'mods', '[CMD] Blank Stage.zipmod')
 files = [  # (zip の中のパス, 元のファイル)
     ('BepInEx/plugins/HS2CustomMapDirector/HS2CustomMapDirector.dll', os.path.join(ROOT, 'bin', 'Release', 'HS2CustomMapDirector.dll')),
     ('BepInEx/plugins/HS2CustomMapDirector/AssetsTools.NET.dll', os.path.join(lib, 'AssetsTools.NET.dll')),
@@ -48,7 +53,8 @@ files = [  # (zip の中のパス, 元のファイル)
     ('BepInEx/plugins/HS2StudioMapEditor/HS2StudioMapEditor.dll', os.path.join(ROOT, 'StudioMapEditor', 'bin', 'Release', 'HS2StudioMapEditor.dll')),
     ('BepInEx/plugins/HS2StudioMapEditor/AssetsTools.NET.dll', os.path.join(lib, 'AssetsTools.NET.dll')),
     ('BepInEx/plugins/HS2StudioMapEditor/netstandard.dll', os.path.join(lib, 'netstandard.dll')),
-    ('mods/[CMD] Blank Stage.zipmod', os.path.join(GAME, 'mods', '[CMD] Blank Stage.zipmod')),
+    ('BepInEx/plugins/HS2_BetterHScenesAdvFix/HS2_BetterHScenesAdvFix.dll', os.path.join(ADVFIX, 'bin', 'Release', 'HS2_BetterHScenesAdvFix.dll')),
+    ('mods/[CMD] Blank Stage.zipmod', blank_stage),
     ('LICENSE', os.path.join(ROOT, 'LICENSE')),
 ]
 
@@ -56,11 +62,13 @@ files = [  # (zip の中のパス, 元のファイル)
 readmes = {
     'README_CustomMapDirector.md': os.path.join(ROOT, 'README.md'),
     'README_StudioMapEditor.md': os.path.join(ROOT, 'StudioMapEditor', 'README.md'),
+    'README_BetterHScenesAdvFix.md': os.path.join(ADVFIX, 'README.md'),
 }
-links = [('StudioMapEditor/README.md', 'README_StudioMapEditor.md'), ("CMD's README", "CMD's README (README_CustomMapDirector.md)")]
+links = [('StudioMapEditor/README.md', 'README_StudioMapEditor.md'), ("CMD's README", "CMD's README (README_CustomMapDirector.md)"),
+         ('HS2-BetterHScenes_AdvFix/README.md', 'README_BetterHScenesAdvFix.md')]
 
 # Blank Stage の版数を zipmod の manifest.xml で確かめる（mods にあるのが古い版のまま、を防ぐ）
-with zipfile.ZipFile(files[8][1]) as z:
+with zipfile.ZipFile(blank_stage) as z:
     m = re.search(r'<version>([\d.]+)</version>', z.read('manifest.xml').decode('utf-8'))
     assert m and m.group(1) == bs_ver, 'mods の Blank Stage が %s（%s のはず）' % (m and m.group(1), bs_ver)
 
@@ -81,5 +89,5 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         print('%-64s %10d' % (arc, len(text.encode('utf-8'))))
 
 print()
-print('CMD v%s / HS2 Studio Map Editor v%s / Blank Stage %s' % (cmd_ver, sme_ver, bs_ver))
+print('CMD v%s / HS2 Studio Map Editor v%s / HS2-BetterHScenes ADV Fix v%s / Blank Stage %s' % (cmd_ver, sme_ver, adv_ver, bs_ver))
 print('出力: %s  (%.1f KB)' % (out, os.path.getsize(out) / 1024.0))

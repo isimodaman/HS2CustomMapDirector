@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>HS2_BetterHScenesAdvFix</AssemblyName>
+    <RootNamespace>HS2_BetterHScenesAdvFix</RootNamespace>
+    <Product>BetterHScenes ADV Fix</Product>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- 配布する DLL に PDB の絶対パス（開発環境のフォルダ構成）を埋め込ませない -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="bin\**;obj\**" />
+  </ItemGroup>
+
+  <!--
+    参照する DLL は、リポジトリ直下の lib/ に置いたもの（CMD と共用。NuGet 不使用、再配布しない）。
+    インストール済みのゲームから取る:
+      Assembly-CSharp.dll          ゲームの HoneySelect2_Data\Managed\（HScene・ChaControl・Expression）
+      UnityEngine*.dll             同じ所（Unity 2018.4.11f1）
+      BepInEx.dll / 0Harmony.dll   BepInEx\core\（BepInEx 5.4.23.2）
+    Better H Scenes 本体は参照しない（骨の値だけを扱い、BHS の型には触らない）。
+  -->
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>..\lib\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>..\lib\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>..\lib\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\lib\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\lib\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
